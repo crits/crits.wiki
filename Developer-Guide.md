@@ -1,0 +1,148 @@
+# Code Style Guide
+
+The coding style used throughout the CRITs codebase is heavily based upon [PEP8, Python's own style guide](http://www.python.org/dev/peps/pep-0008/) and [PEP257, Python's docstring conventions](http://www.python.org/dev/peps/pep-0257/).
+
+The Python guides may seem daunting, but are actually pretty intuitive and straightforward. To make contributing to CRITs easier, we will cover the important aspects below.
+
+## Indentation, Whitespace, and line length
+
+* Always use 4 spaces for indentation.
+* Limit all lines to a maximum of 79 characters.
+* Separate top-level function and class definitions with two blank lines.
+* Method definitions inside a class are separated by a single blank line.
+* Avoid extra whitespace! Follow [PEP8's whitespace in expressions and statements](http://www.python.org/dev/peps/pep-0008/#whitespace-in-expressions-and-statements) strictly!
+
+Hopefully this short example will help clarify:
+
+```python
+# Long lines are properly wrapped,
+# with indentation matching the opening
+# delimiter, in this case '('
+foo = long_function_name(var_one, var_two,
+                         var_three, var_four)
+
+# Sometimes, a wrapped line should be indented
+# once more than the surrounding code body
+def long_function_name(
+        var_one, var_two, var_three,
+        var_four):
+    print(var_one)
+```
+
+## Naming conventions
+
+* Packages - Short, all lowercase - such as `django`
+* Modules - Short, all lowercase, underscores allowed to improve readability - such as `django_helper`
+* Functions/Methods - Same as modules - such as `load_django_item`
+* Classes - CamelCase/CapWords - such as `SpecialForm`
+* Exceptions - Same as classes, usually with a suffix of 'Error' - such as `FormError`
+* Global Variables - Same as functions, but remember, globals should be used sparingly!
+* Local Variables - Same as functions
+* Constants - All capital letters with underscores, usually only defined at the module level - such as `MAX_LIMIT`
+
+## Imports
+Import statements should usually be on separate lines:
+
+```python
+import os
+import sys
+```
+
+Instead of recanting PEP8, we suggest you read their short, concise section on [import statements](http://www.python.org/dev/peps/pep-0008/#imports).
+
+## Exceptions
+
+When raising an exception, use `raise ValueError('message')` instead of the older form `raise ValueError, 'message'`. This decreases the need to wrap long lines, and is the preferred method moving forward in Python.
+
+Always be explicit when handling exceptions. This means:
+
+* Always define your own base exception class specific to your package/module.
+
+```python
+class MessageError(Exception):
+    """Base class for errors in the email package."""
+```
+
+* Always catch specific exceptions, never simply use an empty `except:` clause!
+
+```python
+try:
+    import platform_specific_module
+except ImportError as e:
+    log.error(e)
+    platform_specific_module = None
+```
+
+It generally makes sense to at least log an exception. Often, re-raising the previous exception by simply using the keyword `raise` in the `except:` block is a useful.
+
+For more information about exception handling, check out [Doug Hellman's Exception Handling Article](http://www.doughellmann.com/articles/how-tos/python-exception-handling/index.html).
+
+# Docstrings
+
+One-line docstrings should be used in very obvious cases. Note the docstring is in plain english with proper grammar and punctuation.
+
+```python
+def template_path():
+    """Return the full path to the template directory."""
+    ...
+```
+
+Multi-line docstrings are a little more complicated. Essentially they should be a simple one line summary, followed by an explanation of the function's arguments, concluded by a longer explanation if needed. It's best to see an example. Note the use of whitespace, specifically a multi-line docstring ends with a blank newline.
+
+```python
+def complex(real=0.0, imag=0.0):
+    """Form a complex number.
+
+    Keyword arguments:
+    real -- the real part (default 0.0)
+    imag -- the imaginary part (default 0.0)
+
+    """
+    if imag == 0.0 and real == 0.0: return complex_zero
+    ...
+```
+
+# Working with Git and Github
+
+## Writing great Git commit messages
+
+Tim Pope has a [great, short blog post discussing how to write awesome Git commit messages](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html). It's best to read it, but his model Git commit message is included below.
+
+```text
+Capitalized, short (50 chars or less) summary
+
+More detailed explanatory text, if necessary.  Wrap it to about 72
+characters or so.  In some contexts, the first line is treated as the
+subject of an email and the rest of the text as the body.  The blank
+line separating the summary from the body is critical (unless you omit
+the body entirely); tools like rebase can get confused if you run the
+two together.
+
+Write your commit message in the present tense: "Fix bug" and not "Fixed
+bug."  This convention matches up with commit messages generated by
+commands like git merge and git revert.
+
+Further paragraphs come after blank lines.
+
+- Bullet points are okay, too
+
+- Typically a hyphen or asterisk is used for the bullet, preceded by a
+  single space, with blank lines in between, but conventions vary here
+
+- Use a hanging indent
+```
+
+## Using a Git driven workflow
+
+Git is meant to keep our collaboration and workflow sane. Scott Chacon has a great article discussing the [Git workflow](http://scottchacon.com/2011/08/31/github-flow.html) Github uses in their day to day work.
+
+In a nutshell:
+
+* Master is always deployable - don't push untested code to master!
+* Do your work in named branches off of master.
+
+This is complex, but very important topic. Don't worry, we will discuss it more. In the meantime, checkout some awesome reading on the topic.
+
+* [Effective Pull Requests](http://codeinthehole.com/writing/pull-requests-and-other-good-practices-for-teams-using-github/)
+* [Understanding the Git Workflow](http://sandofsky.com/blog/git-workflow.html)
+* [Understanding git history, rebase, and merge](http://blog.izs.me/post/37650663670/git-rebase)
