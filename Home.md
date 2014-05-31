@@ -2,6 +2,9 @@ Welcome to the CRITs wiki!
 
 Please check out our [[Developer Guide]]!
 
+## Basic Information
+* [[Branching Scheme]]
+
 ## Structured Data Exchange Formats
 * [[Structured Data Exchange Format Implementations]]
 
