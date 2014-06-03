@@ -3,6 +3,7 @@ Welcome to the CRITs wiki!
 Please check out our [[Developer Guide]]!
 
 ## Basic Information
+* [[Welcome to the CRITs UI]]
 * [[Branching Scheme]]
 
 ## Structured Data Exchange Formats
