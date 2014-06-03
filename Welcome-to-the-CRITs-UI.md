@@ -1,1 +1,110 @@
 So you've gone through the installation, created your account, started your web server, and made your way to the CRITs interface. Congrats! From here you might be amazingly confused as to what's going on. Hopefully this guide can help you make sense of what you are seeing, what it means, and how to navigate the system.
+
+Before we get started, you might be wondering "What is CRITs?" The simplest answer is that CRITs is a system designed to house vast quantities of threat data. To expand on that, it is a system that allows you to import and generate rich metadata related to threats and threat defense. From there you can discover important data necessary for defending your network, feed that data through Services to enhance the richness of that data, discover correlations between existing data you never realized before, or export that data for sharing with other people/organizations.
+
+## The Login Screen
+
+You are most likely staring at a screen that looks like this:
+
+// insert login page image url here
+
+If you aren't and seem to be logged in it is possible your Admin has enabled Remote User Authentication and it has passed along your credentials for CRITs to authenticate you with.
+
+* Enter your username in the **Username** field.
+* Enter your password in the **Password** field.
+
+CRITs supports basic authentication as well as LDAP authentication. Contact your admin to determine how they've configured the system and what you should be logging in with. CRITs comes with the capability to use TOTP authentication. When logging in for the first time, you'll most likely not have this enabled or you haven't set it up yet. Follow the instructions on the login page for your situation.
+
+## The Dashboard
+
+You've logged in! The screen you are now looking at is called **The Dashboard**. It is a general overview of some of the more popular sections of CRITs. Don't worry too much about the specifics of what each section is, we'll get to that a bit later. One term you should be familiar with going forward is _top-level object_. What this refers to are things like Campaigns, Certificates, Domains, Emails, Events, Indicators, IPs, PCAPs, RawData, Samples, and Targets. They are the major sets of data that CRITs works with.
+
+// insert dashboard page image url here
+
+* The **Counts** section is a general overview of the quantity of some of the data in the system. This data is driven by mapreduce jobs that run at times designated by the system admin. For more information on this check out the README.
+* The **Top Backdoors** section is also driven off of mapreduce. It shows the most popular backdoors assigned to Samples in your database.
+* The **Top Campaigns** section shows some of the more popular campaigns you've added to CRITs as well as how many of the top-level objects have been attributed to those campaigns.
+* The **Recent** sections show some of the new top-level objects added to CRITs that may be of interest to you.
+
+From an interface perspective, you'll notice a bar at the top and bottom of the page. Let's go over the top bar first.
+
+The top bar gives you access to many of the common things you'll need on almost every page.
+
+// insert top bar image url here
+
+* The "gear" icon when clicked on brings out the Navigation Menu. This can also be brought up be pressing the **n** or **m** key while not typing in a textbox.
+* Your username is a link to your Profile Page.
+* In parenthesis next to your name is the role you've been assigned in CRITs.
+* The "clipboard" icon is your CRITs clipboard. This is a place where you can store a top-level object's Type and ID for use in form input (we'll go over this later).
+* The "star" icon is your CRITs Favorites. When viewing table listings or Detail pages for top-level objects you have the ability to "Favorite" them. This gives you quick access to some top-level objects that you want to remind yourself to check out later or want to get back to in the near future. This is meant to be a short-term list. Longer-term tracking of top-level objects can be done through "Subscriptions" (we'll go over this later).
+* The "exclamation" icon is your Notifications indicator. It will show up on the top bar if you have notifications about top-level objects you are subscribed to. You can click on it to go to your Profile page and review your notifications.
+* The "Global Quick Search" is a place where you can enter simple or complex search terms and search operators to find content in CRITs. By clicking in the textbox it will give you a dropdown which goes into more detail about how to use the quick search feature.
+* The "life preserver ring" icon gives you an overlay which gives a quick summary of the different parts of the interface you are seeing. It isn't meant to be comprehensive, just a quick tip about what some of the icons mean and do.
+* The "magnifying glass" brings up the "Advanced Search" feature. This is a group of different search features which allow you to customize and narrow down your search vectors to find specific pieces of data in the system. This can also be brought up by pressing the **a** key while you are not typing in a textbox.
+
+If you press the **?** key (shift + ?) it will bring up a Shortcuts help box showing you the different key bindings the interface allows you to use and what they are for.
+
+The bottom bar is more informational. It shows you:
+
+// insert bottom bar image url here
+
+* What version of CRITs you are running.
+* The name of the instance you are connected to (as well as the backend database it is using).
+* Your last login date.
+* Estimated time it took to render the page you are on.
+* Classification level of the content within this CRITs instance.
+* Copyright information.
+
+The Navigation Menu has many options. Any time you see a blue **+** it is a quick-link to allow you to add a new top-level object of that type to the system. Clicking on it will bring up a modal form for you to fill out and add that new data. Any time you see a **>** it means there are sub-menu items that can be displayed by clicking on the **>** icon.
+
+* The "Search Menu Options" at the top allows you to type in a value and it will return to you any Navigation item that may match or contain a sub-menu item that matches what you entered.
+* **Dashboard** is a link to the Dashboard page.
+* **My CRITs** is a link to your Profile page.
+* **Bucket Lists** is a link to the Bucket Listing page (more info on this later).
+* **Campaigns** brings you to the Campaign listing page.
+* **Certificates** brings you to the Certificates listing page.
+* **Domains** brings you to the Domains listing page.
+    * **Bulk Upload Domains** brings you to an interface to upload multiple Domains at one time.
+* **Emails** brings you to the Emails listing page.
+    * **New Email (Outlook)** allows you to upload a new email to CRITs that is in the _.msg_ format.
+    * **New Email (YAML)** allows you to upload a new email that is in YAML format.
+    * **New Email (EML)** allows you to upload a new email that is in the _.eml_ format.
+    * **New Email (Raw)** allows you to upload the raw contents of an email to be parsed for you.
+* **Events** brings you to the Events listing page.
+* **Indicators** brings you to the Indicators listing page.
+    * **New Indicator Blob** allows you to upload multiple Indicators in CSV format as text.
+    * **New Indicator CSV** allows you to upload multiple Indicators using a CSV file.
+* **IPs** brings you to the IPs listing page.
+    * **Bulk Upload IPs** brings you to an interface to upload multiple IPs at one time.
+* **PCAPs** brings you to the PCAPs listing page.
+* **Raw Data** brings you to the Raw Data listing page.
+    * **New Raw Data File** allows you to upload Raw Data that is in a file on your computer already.
+* **Samples** brings you to the Samples listing page.
+    * **<Source name> Samples** brings you to the listing page for Samples from your assigned organization.
+    * **Source Samples** brings you to a listing page of Sources and how many Samples they have provided.
+    * **Yara Hits** brings you to a listing page of Yara Rule names and how many Sample match that rule.
+    * **Backdoors** brings you to a listing page of Backdoors and how many Samples have been assigned that backdoor.
+    * **Exploits** brings you to a listing page of Exploits and how many Samples have been assigned that exploit.
+    * **Bulk Upload MD5 Samples** brings you to an interface to upload multiple Samples by MD5 and filename only (no binary needed).
+* **Services** is a container for sub-menu items that have been added by Services you've decided to enhance your CRITs install with.
+* **STIX Import** allows you to upload a STIX document and parse it for top-level objects.
+* **Targets** brings you to a Target listing page.
+* **Timelines** is a container for seeing a timeline of **Domains**, **Emails**, or **Indicators**.
+* **Recent Activity** is a live feed of Comments being added to CRITs by other users.
+* **Add New Item** is a container for adding new menu items to CRITs.
+    * **Backdoor** add a new Backdoor to CRITs.
+    * **Exploit** add a new exploit to CRITs.
+    * **Indicator Action** add a new Indicator Action to CRITs.
+    * **Raw Data Type** add a new Raw Data Type to CRITs.
+    * **Source** add a new Source to CRITs.
+        * **NOTE**: Once a source has been added, an admin still needs to assign users access to that source before they will see any data that came from them.
+    * **TLDs** upload a new effective TLD list to CRITs to update the database.
+    * **User Role** add a new Role to CRITs
+        * **NOTE**: This feature currently is under heavy development and doesn't do anything.
+* **CRITs Control Panel** is how to configure your CRITs instance (only visible to admins).
+* **About CRITs** is a place to see a quick blurb about what CRITs is and the license it is provided under.
+* **Reset Password** is where users can go to reset their password (if they've forgotten it after logging in or feel that it has been compromised).
+* **Help** is a page that contains information about CRITs, how to use it, what everything means, as well as information on how to use the API to query the system for data.
+* **Shortcut Keys Help** is a menu item to bring up the shortcut keys help.
+* **Log Out** will log you out of CRITs.
+    * **NOTE**: If you are using Remote User Authentication, it will redirect you to the login page which will automatically log you in again!
