@@ -108,3 +108,38 @@ The Navigation Menu has many options. Any time you see a blue **+** it is a quic
 * **Shortcut Keys Help** is a menu item to bring up the shortcut keys help.
 * **Log Out** will log you out of CRITs.
     * **NOTE**: If you are using Remote User Authentication, it will redirect you to the login page which will automatically log you in again!
+
+## Listing Pages
+
+The listing pages are designed using jTable. It allows you to sort, paginate, and limit results based on some of the column content. Some common columns you'll see are:
+
+* **Details**: Links you to the Details page for that top-level object.
+* **Source**: Quick list of sources that have provided that information.
+* **Campaign**: Quick list of Campaigns attributed to that data.
+* **Favorite**: A quick way to add that top-level object to your Favorites for easy access later.
+* **Store ID**: Store the top-level object type and ID to your clipboard for use in forms that support it.
+* **Trashcan**: If this is available, it allows you to delete that top-level object from the system.
+
+Some of them also come with a list of buttons:
+
+* **Add**: Add a new top-level object of this type to CRITs.
+* **CSV**: Export the jTable content to a CSV file.
+* **Reload**: Reload the contents of the jTable with information from the database.
+
+On your profile page you have the ability to set the default row count for jTables. It defaults to 25.
+
+## Details Pages
+
+The Details pages are the places where you'll probably spend most of your time. It gives you access to all of the information about a single top-level object. Most Details pages are fairly similar and only deviate to give you special features unique to that top-level object. Some of the common content on a Details page are:
+
+* **Details**: A quick summary of some basic information. Things like hashes, filenames, ObjectIds, Status, Sources, and Releasability can be found and potentially modified here. Depending on the top-level object type the contents of this section may be extended to house unique metadata.
+    * **Status**: Status is used to determine if this is a New, In Progress, Analyzed, or Deprecated top-level object. Deprecated is normally used to designate that something is no longer relevant, benign, incorrect, etc.
+    * **Sources**: An interface to show you all the different sources that provided this information to you. You will only be able to see the sources that your administrator has given you access to see.
+    * **Releasability**: An interface that allows analysts to mark which organizations this data has been approved to share to. It will track who marked it as releasable and also allow you to add instances of sharing so people know when something was shared out and not to duplicate efforts. Some things like the TAXII service automatically add entries like this for you.
+* **Details Buttons**: This is a section to the right of the Details section where you can find some buttons for useful actions. Currently you can "Copy to clipboard" which copies the type and ObjectId to your clipboard, and you can "Favorite" to add that top-level object to your Favorites for later reference.
+* **Bucket List**: This is a tagging mechanism. It allows you to add "buckets" to a top-level object that can be used for searching later on. This can be used to group large or small sets of top-level objects. As you add or remove buckets it will automatically update the **Bucket Listing** page.
+* **Tickets**: This section allows you to associate this top-level object with a ticket in your organization's ticketing system (if you have one).
+* **Campaigns**: This section allows you to perform Campaign attribution.
+* **Relationships**: This section allows you to relate this top-level object to other top-level objects throughout the system. It leverages CybOX Relationship Types.
+* **Objects**: This section allows you to add CybOX objects to this top-level object. These objects tend to be the results of performing some level of analysis on the top-level object whether it be manual or the result of some tool. These Objects can be things like strings, large amounts of text, or even a file upload.
+* **Comments**: This section allows analysts to add narrative content about the top-level object. You can have a discussion over time with other analysts. It gives you the ability to add comments, edit your own comments, reply to other people's comments, reference other analysts (using the @<username> format), or add hashtags (using the #<tag> format). Referencing a user will generate a notification for them that they were involved. Using a hashtag allows you to relate that comment to a common topic. You can then search by hashtag and find all comments across the system that are potentially related to what you are looking for.
