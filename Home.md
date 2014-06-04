@@ -6,6 +6,19 @@ Please check out our [[Developer Guide]]!
 * [[Welcome to the CRITs UI]]
 * [[Branching Scheme]]
 
+## Top-level Objects
+* [[Campaigns]]
+* [[Certificates]]
+* [[Domains]]
+* [[Emails]]
+* [[Events]]
+* [[Indicators]]
+* [[IPs]]
+* [[PCAPs]]
+* [[Raw Data]]
+* [[Samples]]
+* [[Targets]]
+
 ## Structured Data Exchange Formats
 * [[Structured Data Exchange Format Implementations]]
 
