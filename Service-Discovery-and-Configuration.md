@@ -2,7 +2,7 @@
 
 ***
 
-When CRITs starts, the `ServiceManager` will look for all services (any directory containing an `__init__.py` file) within the specified directory (typically, `crits/installed_services`). The `ServiceManager` will compare the `name` and `version` of the service to what is present in the MongoDB `services` collection.
+When CRITs starts, the `ServiceManager` will look for all services (any directory containing an `__init__.py` file) within the specified directories (typically, `/data/crits_services`). The directories to look for services can be modified through the `setconfig` management command or through the Conrol Panel in the UI. The `ServiceManager` will compare the `name` and `version` of the service to what is present in the MongoDB `services` collection.
 
 1. If the service `name` and `version` in the database both match what is loaded from disk, no modifications will be made to the collection.
 1. If there is a service on disk that is not in the MongoDB database (`name` comparison only), ServiceManager will add a new document to the collection, with the service disabled (by default). It will use the class-level `default_config` variable of the Service to populate the available config options.
