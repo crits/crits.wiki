@@ -143,3 +143,46 @@ The Details pages are the places where you'll probably spend most of your time. 
 * **Relationships**: This section allows you to relate this top-level object to other top-level objects throughout the system. It leverages CybOX Relationship Types.
 * **Objects**: This section allows you to add CybOX objects to this top-level object. These objects tend to be the results of performing some level of analysis on the top-level object whether it be manual or the result of some tool. These Objects can be things like strings, large amounts of text, or even a file upload.
 * **Comments**: This section allows analysts to add narrative content about the top-level object. You can have a discussion over time with other analysts. It gives you the ability to add comments, edit your own comments, reply to other people's comments, reference other analysts (using the @<username> format), or add hashtags (using the #<tag> format). Referencing a user will generate a notification for them that they were involved. Using a hashtag allows you to relate that comment to a common topic. You can then search by hashtag and find all comments across the system that are potentially related to what you are looking for.
+
+### Details Page Tabs
+
+Most Details pages have several tabs to break up content. Usually there will be:
+* **Details**: The main Details tab
+* **Analysis**: Houses the analysis results derived from running services. Also allows you run services.
+
+Some top-level objects have their own unique tabs (like Emails). These are usually there to break up Details from some common core functionality provided by CRITs.
+
+If you add Services to CRITs they have the ability to extend the Details page with more tabs. Two common ones are:
+
+* **Relationships Service**: Gives you a graphical view of all of the relationships for this top-level object.
+* **Timeline Service**: Gives you a "play-by-play" of all of the modifications to that top-level object. It breaks things down by day and then sorts them in ascending order.
+
+Another neat feature of Details pages is the ability to subscribe. When you visit a Details page you'll notice a blue checkmark in the top bar. If you do it means you aren't subscribed to that top-level object and you'll receive no notifications about it (unless someone mentions you in a comment). If you click on it you'll subscribe to it and the checkmark will change to an "X". You can click on that to unsubscribe.
+
+## Profile Page
+
+Your profile page is packed with tons of information:
+
+* **User Info**: General information about you and your account. You can see:
+    * **Username**
+    * **First Name**
+    * **Last Name**
+    * **Email Address**
+    * **Last Login**
+    * **Invalid Login Attempts**
+    * **Failed Password Resets**
+    * **Date your account was created**
+    * **Organization**
+    * **Roles**
+    * It also allows you to change your password and alter your TOTP settings.
+* **Preferences**: Here you can make some customizations to how you see/use CRITs:
+    * **Email Notifications**: This will enable/disable getting emailed about things you are subscribed to.
+    * **UI Settings**: This allows you to switch themes and set your default jTable row count.
+    * **Navigation Menu**: By default CRITs uses the slider Navigation menu. If you'd rather have something always available you can swap to the "Topmenu". This will add the menu to the top-bar for dropdown navigation. You can also customize the colors for the menu to your liking.
+* **Login Attempts**: Shows you a list of the last 50 login attempts whether they were successful or not.
+* **Recent Activity**: A list of recent top-level objects you've worked on.
+* **Subscriptions**: A listing of the top-level objects you are subscribed to. Allows you to unsubscribe as well.
+* **My Sources**: A list of sources you have access to. Allows you to subscribe to those sources. If you subscribe to a source you'll get notifications for every top-level object provided by that source.
+* **My API Keys**: If you see this tab it will allow you to generate API keys. These keys can be used for accessing CRITs through the Authenticated API (more information in the Help page in CRITs). You can revoke API keys if you feel one has been compromised, and you can generate as many keys as you need so you'll always be able to use a unique one for every purposes. By doing this you won't have to worry about modifying keys for every use case you have, just the one you feel is compromised.
+* **Notifications**: The list of notifications you've received. You can remove single notifications or mass-remove all of them. One thing to note is that by visiting a Details page it will automatically clear all of the notifications you might have for that top-level object. Also if you opt into getting email notifications, the system will automatically remove any notifications in the UI that were sent out with that email.
+* **Favorites**: The list of your Favorites. Allows you to have a quick view of all of your favorites and remove them. You can perform similar actions by clicking on the start in the top bar but this interface is more robust and contains more details about each top-level object you've favorited.
