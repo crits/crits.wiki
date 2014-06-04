@@ -83,7 +83,9 @@ One-line docstrings should be used in very obvious cases. Note the docstring is 
 
 ```python
 def template_path():
-    """Return the full path to the template directory."""
+    """
+    Return the full path to the template directory.
+    """
     ...
 ```
 
