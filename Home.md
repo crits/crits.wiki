@@ -25,3 +25,7 @@ Please check out our [[Developer Guide]]!
 ## CRITs Services
 * [[Service API]] (for developers of new or existing services)
 * [[Service Discovery and Configuration]] (for developers of the core Service API)
+
+## CRITs Scripts
+
+Services that you develop can come with a `scripts` directory to give command-line features to admins based on your service. Read more about [[runscript]] to find out how to use them.
