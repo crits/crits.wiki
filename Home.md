@@ -28,7 +28,10 @@ Welcome to the CRITs wiki!
 
 ## CRITs Scripts
 
-Services that you develop can come with a `scripts` directory to give command-line features to admins based on your service. Read more about [[runscript]] to find out how to use them.
+Services that you develop can come with a `scripts` directory to give command-line features to admins based on your service.
+
+* [[runscript]] - How to run your scripts.
+* [[Script Development]]
 
 ## Structured Data Exchange Formats
 * [[Structured Data Exchange Format Implementations]]
