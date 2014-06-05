@@ -6,7 +6,7 @@ Before we get started, you might be wondering "What is CRITs?" The simplest answ
 
 You are most likely staring at a screen that looks like this:
 
-// insert login page image url here
+![Login Page](http://crits.github.io/static/images/wiki_images/login.png)
 
 If you aren't and seem to be logged in it is possible your Admin has enabled Remote User Authentication and it has passed along your credentials for CRITs to authenticate you with.
 
@@ -19,7 +19,7 @@ CRITs supports basic authentication as well as LDAP authentication. Contact your
 
 You've logged in! The screen you are now looking at is called **The Dashboard**. It is a general overview of some of the more popular sections of CRITs. Don't worry too much about the specifics of what each section is, we'll get to that a bit later. One term you should be familiar with going forward is _top-level object_. What this refers to are things like Campaigns, Certificates, Domains, Emails, Events, Indicators, IPs, PCAPs, RawData, Samples, and Targets. They are the major sets of data that CRITs works with.
 
-// insert dashboard page image url here
+![Dashboard](http://crits.github.io/static/images/wiki_images/dashboard.png)
 
 * The **Counts** section is a general overview of the quantity of some of the data in the system. This data is driven by mapreduce jobs that run at times designated by the system admin. For more information on this check out the README.
 * The **Top Backdoors** section is also driven off of mapreduce. It shows the most popular backdoors assigned to Samples in your database.
@@ -30,14 +30,16 @@ From an interface perspective, you'll notice a bar at the top and bottom of the 
 
 The top bar gives you access to many of the common things you'll need on almost every page.
 
-// insert top bar image url here
+![Top Bar](http://crits.github.io/static/images/wiki_images/top_bar.png)
 
 * The "gear" icon when clicked on brings out the Navigation Menu. This can also be brought up be pressing the **n** or **m** key while not typing in a textbox.
 * Your username is a link to your Profile Page.
 * In parenthesis next to your name is the role you've been assigned in CRITs.
+* The "exclamation" icon is your Notifications indicator. It will show up on the top bar if you have notifications about top-level objects you are subscribed to. You can click on it to go to your Profile page and review your notifications.
+* If you see a "checkmark" or an "X" icon, you are viewing a Details page. This icon allows you to subscribe and unsubscribe to the top-level object you are viewing. More info on this can be found below.
 * The "clipboard" icon is your CRITs clipboard. This is a place where you can store a top-level object's Type and ID for use in form input (we'll go over this later).
 * The "star" icon is your CRITs Favorites. When viewing table listings or Detail pages for top-level objects you have the ability to "Favorite" them. This gives you quick access to some top-level objects that you want to remind yourself to check out later or want to get back to in the near future. This is meant to be a short-term list. Longer-term tracking of top-level objects can be done through "Subscriptions" (we'll go over this later).
-* The "exclamation" icon is your Notifications indicator. It will show up on the top bar if you have notifications about top-level objects you are subscribed to. You can click on it to go to your Profile page and review your notifications.
+
 * The "Global Quick Search" is a place where you can enter simple or complex search terms and search operators to find content in CRITs. By clicking in the textbox it will give you a dropdown which goes into more detail about how to use the quick search feature.
 * The "life preserver ring" icon gives you an overlay which gives a quick summary of the different parts of the interface you are seeing. It isn't meant to be comprehensive, just a quick tip about what some of the icons mean and do.
 * The "magnifying glass" brings up the "Advanced Search" feature. This is a group of different search features which allow you to customize and narrow down your search vectors to find specific pieces of data in the system. This can also be brought up by pressing the **a** key while you are not typing in a textbox.
@@ -46,7 +48,7 @@ If you press the **?** key (shift + ?) it will bring up a Shortcuts help box sho
 
 The bottom bar is more informational. It shows you:
 
-// insert bottom bar image url here
+![Bottom Bar](http://crits.github.io/static/images/wiki_images/bottom_bar.png)
 
 * What version of CRITs you are running.
 * The name of the instance you are connected to (as well as the backend database it is using).
