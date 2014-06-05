@@ -17,3 +17,17 @@
 
 ## The core `crits` directory.
 
+This is where most of the magic happens. Each top level object or major feature has its own directory. This allows us to, as best as possible, keep the code for that top-level object or feature contained in a single space. Historically there has been a lot of bleeding of code across directories to support top-level object integration between each other (ex: Creating Indicators out of Domains, IPs, Objects, etc.).
+
+The common structure for a directory is:
+
+* **api.py**: If this feature/top-level object is exposed through the API, this is the file that contains the code to do so. It contains a unique Resource class for that feature. The resource class inherits from our core API resource, and is registered in `crits.urls`.
+* **class files**: Each collection in the database is managed by a MongoEngine class. Depending on which feature that collection is for, you will find a class file for that feature in the appropriate place. For example, the `sample` collection has a `Sample` MongoEngine class that lives in `crits/samples/sample.py`. There are other collections like `backdoor_details` which are leveraged only by Samples, so the class file for it is located in `crits/samples/backdoor.py`.
+* **forms.py**: If this feature/top-level object needs to expose forms to the user in the UI, the classes for them can be found here.
+* **handlers.py**: The bulk of the backend code for doing any work should go here. This allows us to leverage the functions by both the views for web-based interactions, and scripts for command-line interactions, ensuring everything reacts the same way regardless of how you are trying to react to the system.
+* **migrate.py**: This file handles migrating schema versions. Whenever a document is read from the database, the class will get populated with the data and the schema_version will be checked. If it doesn't match the latest schema version for that class, it will try to use this file to automatically migrate before code execution continues.
+* **views.py**: The code that handles requests/responses for the web interface. The code that goes in here should be as light-weight as possible, always handing as much processing as possible to a handler. In general we say that views should process the request and manipulate the request data to hand off to a handler, and should manipulate the handler's response to send back to the user. Anything more than that should go into a handler.
+* **other files**: Any other files you find are usually class files or helper functions to make lives easier.
+* **static**: This directory will usually contain a `css` and/or a `js` directory. These files tend to be specific to the features found in this directory. When `python manage.py collectstatic` is run, the files in the static directory are copied to `extras/www/static`. This process is done so web servers like Apache have a single place to reference those files.
+* **templates**: This folder contains the template files to generate HTML.
+* **templatetags**: If this folder exists, it usually contains one or more files which contain filters. These filters can be leveraged in templates for added functionality. If you are trying to do something in the templating language and can't find a way to do it, a filter is usually a good answer.
