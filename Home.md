@@ -1,7 +1,5 @@
 Welcome to the CRITs wiki!
 
-Please check out our [[Developer Guide]]!
-
 ## Basic Information
 * [[Welcome to the CRITs UI]]
 * [[Branching Scheme]]
@@ -19,8 +17,10 @@ Please check out our [[Developer Guide]]!
 * [[Samples]]
 * [[Targets]]
 
-## Structured Data Exchange Formats
-* [[Structured Data Exchange Format Implementations]]
+## Developer Docs
+
+* [[Developer Guide]] (stylistic information)
+* [[Code Structure]]
 
 ## CRITs Services
 * [[Service API]] (for developers of new or existing services)
@@ -29,3 +29,6 @@ Please check out our [[Developer Guide]]!
 ## CRITs Scripts
 
 Services that you develop can come with a `scripts` directory to give command-line features to admins based on your service. Read more about [[runscript]] to find out how to use them.
+
+## Structured Data Exchange Formats
+* [[Structured Data Exchange Format Implementations]]
