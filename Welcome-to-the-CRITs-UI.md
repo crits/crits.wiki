@@ -6,7 +6,7 @@ Before we get started, you might be wondering "What is CRITs?" The simplest answ
 
 You are most likely staring at a screen that looks like this:
 
-![Login Page](http://crits.github.io/static/images/wiki_images/login.png)
+[![Login Page](http://crits.github.io/static/images/wiki_images/login.png)](http://crits.github.io/static/images/wiki_images/login.png)
 
 If you aren't and seem to be logged in it is possible your Admin has enabled Remote User Authentication and it has passed along your credentials for CRITs to authenticate you with.
 
@@ -19,7 +19,7 @@ CRITs supports basic authentication as well as LDAP authentication. Contact your
 
 You've logged in! The screen you are now looking at is called **The Dashboard**. It is a general overview of some of the more popular sections of CRITs. Don't worry too much about the specifics of what each section is, we'll get to that a bit later. One term you should be familiar with going forward is _top-level object_. What this refers to are things like Campaigns, Certificates, Domains, Emails, Events, Indicators, IPs, PCAPs, RawData, Samples, and Targets. They are the major sets of data that CRITs works with.
 
-![Dashboard](http://crits.github.io/static/images/wiki_images/dashboard.png)
+[![Dashboard](http://crits.github.io/static/images/wiki_images/dashboard.png)](http://crits.github.io/static/images/wiki_images/dashboard.png)
 
 * The **Counts** section is a general overview of the quantity of some of the data in the system. This data is driven by mapreduce jobs that run at times designated by the system admin. For more information on this check out the README.
 * The **Top Backdoors** section is also driven off of mapreduce. It shows the most popular backdoors assigned to Samples in your database.
@@ -30,7 +30,7 @@ From an interface perspective, you'll notice a bar at the top and bottom of the 
 
 The top bar gives you access to many of the common things you'll need on almost every page.
 
-![Top Bar](http://crits.github.io/static/images/wiki_images/top_bar.png)
+[![Top Bar](http://crits.github.io/static/images/wiki_images/top_bar.png)](http://crits.github.io/static/images/wiki_images/top_bar.png)
 
 * The "gear" icon when clicked on brings out the Navigation Menu. This can also be brought up be pressing the **n** or **m** key while not typing in a textbox.
 * Your username is a link to your Profile Page.
@@ -48,7 +48,7 @@ If you press the **?** key (shift + ?) it will bring up a Shortcuts help box sho
 
 The bottom bar is more informational. It shows you:
 
-![Bottom Bar](http://crits.github.io/static/images/wiki_images/bottom_bar.png)
+[![Bottom Bar](http://crits.github.io/static/images/wiki_images/bottom_bar.png)](http://crits.github.io/static/images/wiki_images/bottom_bar.png)
 
 * What version of CRITs you are running.
 * The name of the instance you are connected to (as well as the backend database it is using).
