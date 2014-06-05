@@ -21,6 +21,7 @@ Welcome to the CRITs wiki!
 
 * [[Developer Guide]] (stylistic information)
 * [[Code Structure]]
+* [[Authenticated API]]
 
 ## CRITs Services
 * [[Service API]] (for developers of new or existing services)
