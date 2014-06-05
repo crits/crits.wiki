@@ -31,3 +31,15 @@ The common structure for a directory is:
 * **static**: This directory will usually contain a `css` and/or a `js` directory. These files tend to be specific to the features found in this directory. When `python manage.py collectstatic` is run, the files in the static directory are copied to `extras/www/static`. This process is done so web servers like Apache have a single place to reference those files.
 * **templates**: This folder contains the template files to generate HTML.
 * **templatetags**: If this folder exists, it usually contains one or more files which contain filters. These filters can be leveraged in templates for added functionality. If you are trying to do something in the templating language and can't find a way to do it, a filter is usually a good answer.
+
+### `crits/core` directory.
+
+This directory contains all of the code that is not feature specific, or is critical to the core functionality of the project. Things like authentication happen in here. Views, handlers, forms, and other code that is either central to core or spans multiple features tend to land here. Some major things of note:
+
+* **api.py**: This file handles most of the heavy lifting for the API. It handles our deserializing, serializing, authentication and authorization, and the core Resource that all other resources inherit from.
+* **class_mapper.py**: This file is extremely useful for generating the appropriate class when you only know the Type or the Type and ObjectId. Instead of having to import dozens of classes, you can just import a function from class_mapper and let it handle the work for you.
+* **crits_mongoengine.py**: The core functionality that makes using MongoEngine work. It contains all of the classes that need to be inherited for certain functionality to work as well as our custom tweaks to how MongoEngine behaves. If you are looking to do development, it is **critical** to review the entire contents of this file. Any and all database interaction flows through this file. We have custom overrides for reading, writing, and removing content in the database. There's also helper methods for all of the general features you find in all of the top-level objects.
+* **data_tools.py**: Mostly helper functions for common data manipulation techniques.
+* **fields.py**: Any custom MongoEngine fields tend to be put here. The long-term goal is that we'll use this heavily to create our own fields that do automatic validation the way we need them to, etc.
+* **mongo_tools**: This is an old file that uses PyMongo instead of MongoEngine. We have found some cases where it is necessary to skip MongoEngine and work right with the MongoDB driver. These cases usually involve major changes to the schema that migrate.py cannot handle, or any interaction with GridFS that the classes cannot handle through `filedata` attributes.
+* **management**: Any time we reference a _management command_ it is found in `core/management/commands`. These scripts all add major functionality that can be leveraged through `python manage.py`. Our installation and upgrade processes make heavy use of these.
