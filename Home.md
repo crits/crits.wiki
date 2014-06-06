@@ -2,6 +2,7 @@ Welcome to the CRITs wiki!
 
 ## Basic Information
 * [[Welcome to the CRITs UI]]
+* [[Administration]]
 * [[Branching Scheme]]
 
 ## Top-level Objects
