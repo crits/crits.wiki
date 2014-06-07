@@ -48,6 +48,36 @@ This directory contains all of the code that is not feature specific, or is crit
 * **mongo_tools**: This is an old file that uses PyMongo instead of MongoEngine. We have found some cases where it is necessary to skip MongoEngine and work right with the MongoDB driver. These cases usually involve major changes to the schema that migrate.py cannot handle, or any interaction with GridFS that the classes cannot handle through `filedata` attributes.
 * **management**: Any time we reference a _management command_ it is found in `core/management/commands`. These scripts all add major functionality that can be leveraged through `python manage.py`. Our installation and upgrade processes make heavy use of these.
 
+## Templates
+
+Every page in CRITs inherits from a single template:
+
+```
+crits/core/templates/base.html
+```
+
+If you are looking to create a new page, you'll be including that. In general that manages the top bar, bottom bar, nav menu, and advanced search that you see on every page.
+
+If you are looking to make a piece of a template that will get included on more than one page (example: The Comments section for all top-level objects), then it will be worthwhile to create what we call a "widget" template. If you look at some of our Details page templates, you'll see a lot of code that looks like this:
+
+```python
+<div>
+    {% include "comments_listing_widget.html" %}
+</div>
+```
+
+With just a few lines in a template file you can add an entire feature.
+
+Another thing you'll want to know is the RequestContext for CRITs. In the `crits/settings.py` file, you'll notice these additional Template Context Processors:
+
+```python
+'crits.core.views.base_context',
+'crits.core.views.collections',
+'crits.core.views.user_context',
+```
+
+Those functions add additional information to the RequestContext. By doing so, that information is available on every page for every template to use. If you find yourself in need of providing critical information to every page in CRITs, those functions are a good place to add them. Additionally, you can create your own function and include it in settings.py.
+
 ## Services
 
 Services extend the functionality of CRITs. When you configure CRITs you can give it a list of directories where it can find services. You can do that through the `setconfig` management command or through the Control Panel. A web server restart is required to pick up this change since services are registered when the web server restarts.
