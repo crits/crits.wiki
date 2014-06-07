@@ -17,6 +17,7 @@ Outside of source access, you have the ability to configure many settings that a
 * **Basic**: Usernames and passwords (encrypted) are stored in the database.
 * **LDAP**: Authenticate against an LDAP server.
     * If you have an account in CRITs whose username matches that of your LDAP account and the LDAP server goes down, CRITs will automatically attempt to authenticate you using Basic Auth without you having to reconfigure the system.
+    * You can read more about setting this up in the [[LDAP Setup Guide]].
 * **Remote User Auth**: If you have SSO or a portal that a user authenticates to, you can pass along that user to CRITs and it will authenticate them.
     * You can configure the system to create user accounts on the fly as users authenticate with Remote User, or you can set it so that you have to already have an account setup in CRITs before Remote User authentication will allow you in.
 
