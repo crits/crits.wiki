@@ -3,6 +3,8 @@ Welcome to the CRITs wiki!
 ## Basic Information
 * [[Welcome to the CRITs UI]]
 * [[Administration]]
+* [[LDAP Setup Guide]]
+* [[MongoDB Clustering Strategy]]
 * [[Branching Scheme]]
 
 ## Top-level Objects
