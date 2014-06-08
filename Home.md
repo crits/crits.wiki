@@ -24,6 +24,7 @@ Welcome to the CRITs wiki!
 
 * [[Developer Guide]] (stylistic information)
 * [[Code Structure]]
+* [[MongoEngine Classes]]
 * [[Authenticated API]]
 
 ## CRITs Services
