@@ -1,6 +1,7 @@
 Welcome to the CRITs wiki!
 
 ## Basic Information
+* [Installation](https://github.com/crits/crits/blob/master/README.md) (be sure to use the README that corresponds with the version of the code you are running)
 * [[Welcome to the CRITs UI]]
 * [[Administration]]
 * [[LDAP Setup Guide]]
