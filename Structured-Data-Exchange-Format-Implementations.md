@@ -1,78 +1,171 @@
 **The Role of Structured Data Exchange in CRITs**
----------------------------------------------
-The purpose of this document is to detail the level at which the structured data exchange formats are implemented within CRITs, and to provide some of the rationale behind the decisions for the way that they have been implemented.  Some of the exchange formats were first introduced into CRITs version 2.5 (released July 2013) and the implementation has changed little since that time.
+=================================================
+This document details CRITs' level of adoption and utilization of structured data exchange formats, and to provide some of the rationale behind related design decisions.  Some of the exchange formats were first introduced into CRITs version 2.5 (released July 2013). The implementation was enhanced greatly in July 2014, after CRITs version 3.0 was released.
 
 At present, CRITs incorporates three of the exchange formats:
-* CybOX v2.0.0
-* STIX v1.0.0
-* TAXII v1.0 Draft-1
+* CybOX (v2.1.0.5)
+* STIX (v1.1.1.0)
+* TAXII (v1.1.102)
 
-**CybOX**
------
-With the exception of a few CRITs specific objects (e.g. Base64 Alphabet, C2 URL) the names of all of the CRITs Objects directly correspond to a CybOX object.  For example, the CybOX DNSCacheObj is the 'DNS Cache' object type in CRITs.  As for the information that is stored within a CRITs Object, in most cases it does not coincide with its corresponding CybOX object.  The rationale for this it twofold.  Firstly, the initial focus for CRITs development was to support a specific set of threat data types - malware samples, malicious email and C2 indicators.  CybOX objects that did not fall into that scope were not fully implemented.  Secondly, the primary use of CybOX is in the import and export of data from CRITs, for which CRITs relies
-heavily on the python-cybox package to do the translation.  At the time of the CRITs v2.5 release, the python-cybox package supported the following limited set of CybOX objects:
+CRITs primarily uses these exchange formats **to facilitate information sharing.** Data can be both **imported** to and **exported** from CRITs via documents written using these formats. 
 
-* ArtifactObj: specifically the Raw_Artifact to support transfer of binary file content.
-* FileObj: specifically the File_Name, Size_In_Bytes and Hashes types to represent metadata for binary files.
-* EmailMessageObj: specifically the Header, Raw_Header and Raw_Body types to support sharing of email message information.
-* AddressObj: specifically the Address_Value type with attributes:
-    * asn
-    * atm
-    * cidr
-    * e-mail
-    * mac
-    * ipv4-addr
-    * ipv4-net
-    * ipv4-net-mask
-    * ipv6-addr
-    * ipv6-net
-    * ipv6-net-mask
-    * ext-value
-* URIObj: specifically the Value type with attributes:
-    * URL
-    * General URN
-    * Domain Name
+This is explained in depth below, but boils down to this: **CRITs data** is converted to **CybOX objects**, packaged within **STIX documents**, then sent and received as **TAXII messages.**
 
-At present, the above remains the specific CRITs object information that can be reliably translated to/from CybOX.
+**Supported CRITs Types**
+---------------------------
+CRITs implements numerous data types. A subset of these types is currently supported for conversion to and sharing via TAXII/STIX/CybOX. This set will ideally expand as these standards are expanded and improved.
 
-Finally, CRITs provides the ability to relate objects to one another for the purpose of allowing analysts to create logical groupings of objects.  CRITs relies upon the ObjectRelationshipEnum within the CybOX default vocabularies to express these relationship types (e.g. Created_By, Related_To, Downloaded_From).
+* **Certificates**
+* **Domains**
+* **Emails**
+* **Events**
+* **Indicators** *(depending on indicator type)*
+* **IPs**
+* **PCAPs**
+* **Raw Data**
+* **Samples**
+
+**TAXII Overview**
+------------------
+The [TAXII Project](http://taxii.mitre.org "") defines communication standards for automated sharing cyber threat information. In other words, **TAXII** allows CRITs to share STIX/CybOX documents with other CRITs instances, as well as "the outside world."
+
+*TAXII is implemented within CRITs as a configurable service that can import and export data by reading from and pushing to configured TAXII server feeds.*
+
+From the *Detail Page* of an instance of one of the supported types, a user can share CRITs data. The TAXII service allows the user to select the data to share and pick recipients for that data. The service will generate a STIX document from the selected information, wrap it in a TAXII message, and transmit it (encrypted) to the recipients via the configured TAXII server.
+
+CRITs also incorporates a TAXII Agent to retrieve messages from the configured TAXII server. The TAXII Agent will import data from the STIX documents contained within received TAXII messages.
+
+**STIX Overview**
+-----------------
+The [STIX Project](http://stix.mitre.org "") creates a standardized language for representing threat information in a structured format. Within CRITs' scope, **STIX** documents are created as packages containing CybOX representations of CRITs objects, for the purposes of data import and export.
+
+**STIX Export**
+---------------
+CRITs fills out the STIX Header with the following information:
+* Title ("Threat Intelligence Sharing")
+* Package Intents ("Collective Threat Intelligence")
+* Description ("STIX from " + settings.COMPANY_NAME)
+* Information_Source 
+  * Tool ("CRITs", "MITRE")
+  * Identity (settings.COMPANY_NAME)
+  * Produced_Time (timestamp)
+
+A STIX document has two main data sections: its **Indicators** list, and its **Observables** list. During export, CRITs **Indicator** objects are converted to CybOX and added to the STIX Indicators list. All other supported types are converted to CybOX and added to the STIX Observables list.
+
+**Note:** there is no CybOX mapping for CRITs' **Event** type. When an Event is shared, the Event's critical data overwrites the **title**, **description**, and **package intent** of the STIX Header.
+
+**STIX Import**
+---------------
+CRITs' import code is structured to mirror its export code; in short, this means that the import functionality is best adapted to read data from a CRITs-generated STIX document. CRITs *should be able* to import any STIX document, though any unsupported STIX/CybOX constructs may be dropped or otherwise ignored.
+
+When importing a STIX document, the user may indicate that an Event should be created. If the STIX document was generated by CRITs and contains Event information, the Event information will be retrieved from the STIX Header; otherwise, the Event information will be set to default information.
+
+The import functionality will iterate over all of the document's **Indicators** and attempt to convert them to CRITs Indicators. The import function will also iterate over all of the document's **Observables** and attempt to infer to which CRITs type each CybOX object maps, ignoring any unsupported constructs and noting any failures.
+
+**CybOX Overview**
+------------------
+The [CybOX Project](http://cybox.mitre.org "") provides a structured language for describing cyber observables. In an attempt to increase the collaborative value of CRITs, many object types defined within CRITs are named to match objects defined within CybOX. For example, CRITs has a **DNS Cache** object type that maps directly to the CybOX **DNSCache** object. A list of CybOX objects CRITs supports can be found [here](https://github.com/crits/crits/blob/master/crits/objects/object_mapper.py#L69).
+
+However, the data models for CRITs and CybOX frequently vary and are in some instances (currently) incompatible. There are some CRITs objects that CybOX does not represent at all -- such as CRITs' **Base64 Alphabet** -- and there are some CybOX objects that expose many more granular attributes than is necessary for CRITs' use cases. 
+
+*In short, this means that not all CRITs types can be exported, and that not all valid CybOX constructs can be imported.* If you wish to see a list of unsupported CybOX objects, you can find them [here](https://github.com/crits/crits/blob/master/crits/objects/object_mapper.py#L266).
 
 
-**STIX**
-----
-The primary focus of the STIX implementation within CRITs is to serve as container for aggregating a set of CRITs objects to share.  As with CybOX, the components of STIX that were implemented were those that supported the immediate need to encode the given set of CRITs objects.  Therefore, CRITs recognizes the following set of STIX_Header types, that serve as metadata for the object set being encoded:
+**CybOX Export**
+----------------
+CRITs exports data by mapping CRITs types to CybOX types. An overview of the mappings and explanation of the choices follows; this and does not include an exhaustive list of the attributes that are exported.
 
-* Title
-* Package_Intent
-* Description
-* Identity
-* Produced_Time
-* Tool
-* Information_Source
+**Certificates**  
+CybOX does not have a generic "Certificate" type. The X509Certificate object is too narrow for our purposes. We are forced, then, to export the Certificate as a File. To specify File data, we relate a CybOX Artifact containing the data to that File object. We now need a way for CRITs to notate explicitly this **File + Artifact** as a Certificate; to do so, we set a **custom_property** on the File. The CybOX Property we use has a name of **crits_type** and a value of **Certificate**.
 
-As well as the following STIX constructs:
-* Observables: as a container for ArtifactObj, FileObj and EmailMessageObj
-* Indicators: as a container for AddressObj and URIObj
+```xml
+<cybox:Object id="...">
+    <cybox:Properties xsi:type="FileObj:FileObjectType">
+        <cyboxCommon:Custom_Properties>
+            <cyboxCommon:Property name="crits_type" description="Indicates the CRITs type of the object this CybOX object represents">Certificate</cyboxCommon:Property>
+        </cyboxCommon:Custom_Properties>
+        ... other File properties ...
+    </cybox:Properties>
+    <cybox:Related_Objects>
+        <cybox:Related_Object id="...">
+            <cybox:Properties xsi:type="ArtifactObj:ArtifactObjectType" type="File">
+                <ArtifactObj:Raw_Artifact>
+                    CERTIFICATE_DATA_HERE
+                </ArtifactObj:Raw_Artifact>
+            </cybox:Properties>
+            <cybox:Relationship xsi:type="cyboxVocabs:ObjectRelationshipVocab-1.1">Child_Of</cybox:Relationship>
+        </cybox:Related_Object>
+    </cybox:Related_Objects>
+</cybox:Object>
+```
 
-The CRITs equivalent to a STIX document is an Event.  An Event serves as a means to gather a set of related objects into a single logical grouping. Each CRITs Event is assigned a type, which is pulled from the STIX
-PackageIntentEnum.  When CRITs performs STIX import/export functions, it equates the STIX document to an Event, but will only handle the objects and constructs outlined in this document. 
+**Domains**  
+CybOX has a **DomainName** object which maps nicely to the CRITs Domain type.
 
+**Emails**  
+CybOX has an **EmailMessage** object which maps nicely to the CRITs Email type.
 
-**TAXII**
------
-TAXII is implemented as a CRITs service.  When sharing information from CRITs via TAXII, it requires that all of the objects be contained within a CRITs Event, match one of the CybOX objects above and be marked as CRITs releasable.  CRITs will generate a STIX document from the information, wrap it in a TAXII message and transmit it to the TAXII server defined for the CRITs server.  The current TAXII service only allows a single TAXII server to be defined and requires that the STIX payload be SMIME encrypted.  CRITs also incorporates a TAXII agent to retrieve messages from the defined TAXII server and import corresponding STIX documents.
+**IPs**  
+CybOX has an **Address** object which maps nicely to the CRITs IP type.
 
+**PCAPs**  
+CybOX **does not** have a **PCAP** object. We must represent this as a CybOX File object. We also create a CybOX Artifact object of TYPE_NETWORK to contain the PCAP data, and we related this Artifact to the File.
+
+```xml
+<cybox:Object id="...">
+    <cybox:Properties xsi:type="FileObj:FileObjectType">
+        ... File properties ...
+    </cybox:Properties>
+    <cybox:Related_Objects>
+        <cybox:Related_Object id="...">
+            <cybox:Properties xsi:type="ArtifactObj:ArtifactObjectType" type="Network Traffic">
+                <ArtifactObj:Raw_Artifact>
+                    CERTIFICATE_DATA_HERE
+                </ArtifactObj:Raw_Artifact>
+            </cybox:Properties>
+            <cybox:Relationship xsi:type="cyboxVocabs:ObjectRelationshipVocab-1.1">Child_Of</cybox:Relationship>
+        </cybox:Related_Object>
+    </cybox:Related_Objects>
+</cybox:Object>
+```
+
+**Raw Data**  
+The CybOX **Artifact** object, with type TYPE_FILE, is the appropriate mapping for the CRITs Raw Data type.
+
+**Samples**  
+The CRITs Sample type must be represented as a CybOX **File** with a related CybOX **Artifact** with type TYPE_FILE containing the sample data.
+
+**Indicators**  
+Converting CRITs Indicators to CybOX is far more complicated than the other use cases. A CRITs Indicator maps to CybOX based on the Indicator's ind_type; as mentioned previously, the ind_type values are almost all collated from CybOX object types. **Indicators that will not successfully map to CybOX are not available in the export UI, to avoid confusion and errors.** 
+
+Indicators within CRITs are generally represented as (ind_type, value) pairs.
+
+Consult **crits/objects/object_mapper.py :: make_cybox_object()** for the mapping of indicator types to CybOX objects, as well as which CybOX object field the indicator value is stored within. Numerous indicator types are not supported for CybOX conversion; many of these types are noted in the comments at the bottom of that function.
+
+**CybOX Import**
+----------------
+The CRITs import functionality looks for the reverse of the mappings described in the **CybOX Export** section. The import function looks at each CybOX object, and converts it based on this priority list:
+
+1. CybOX **Address** ==> CRITs IP 
+2. CybOX **DomainName** ==> CRITs Domain
+3. CybOX **Artifact** ==> CRITs Raw Data
+4. CybOX **File** **and** has **CustomProperty**(crits_type, 'Certificate') ==> CRITs Certificate
+5. CybOX **File**  **and** has related **Artifact** of TYPE_NETWORK ==> CRITs PCAP
+6. CybOX **File** ==> CRITs Sample
+7. CybOX **EmailMessage** ==> CRITs Email
+8. Attempt to convert to CRITs Indicator; **mark as failed if unsuccessful**
 
 **Next Steps**
-----------
-Since the initial implementation, TAXII, STIX, CybOX and CRITs have all evolved to meet the demands of the user community.  As a result, there is now a need to revisit the ways in which these structure data exchange
-formats were implemented to make the best use of subsequent updates.  In addition, as a result of working with the initial implementation, we have gathered feedback to determine which capabilities should be
-added/modified/removed to best support the needs of the analyst.  Some of the updates that we've identified are:
+--------------
+CRITs has been revised to better facilitate data sharing. However, numerous differences between data structures and functional necessity prohibit a more complete mapping between CRITs and STIX/TAXII/CybOX.
+
+As new versions of these standards are released, CRITs developers should review updates and consider implementing more CybOX object support. As CybOX API support expands, CRITs may be able to import and export more objects.
+
+Some of the updates that we've identified are:
 
 * Ensure compliance with latest versions of the TAXII, STIX and CybOX standards.
 * Expand CRITs coverage of CybOX objects.
 * Expand CRITs coverage of STIX, with respect to constructs that can be consumed and generated.
 * Enable TAXII service support for multiple exchanges, multiple feeds/exchange, etc.
 * Enable TAXII service support for feed discovery and subscription.
-* Enable more granular sharing of CRITs objects beyond just Events.
 * Determine the role of MAEC as it relates to CRITs.
