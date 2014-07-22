@@ -33,6 +33,7 @@ Visit the [website](https://crits.github.io) for general information as well as 
 ## CRITs Services
 * [[Service API]] (for developers of new or existing services)
 * [[Service Discovery and Configuration]] (for developers of the core Service API)
+* [[Extending the CRITs API with Services]]
 
 ## CRITs Scripts
 
