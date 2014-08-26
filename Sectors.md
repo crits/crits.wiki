@@ -1,0 +1,1 @@
+Sectors are a way to denote which sectors are being targeted/affected by this top-level object (TLO). The list is based on the DHS Critical Infrastructure Sectors list and cannot be modified.
