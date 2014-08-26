@@ -34,8 +34,10 @@ Visit the [website](https://crits.github.io) for general information as well as 
 * [[Email Targets]]
 * [[Objects]]
 * [[Relationships]]
+* [[Releasability]]
 * [[Screenshots]]
 * [[Sectors]]
+* [[Sources]]
 
 ## CRITs Services
 * [[Service API]] (for developers of new or existing services)
