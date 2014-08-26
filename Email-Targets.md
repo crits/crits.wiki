@@ -1,0 +1,5 @@
+Any email addresses in the `To` or `CC` field of an Email added to CRITs **could** be considered a Target. Each one will be converted into a link on the Email Detail page. If you click on it, it will bring you to a Target Details page with the email address filled out. From there you can populate it with appropriate information and save it as a new Target top-level object (TLO) in CRITs.
+
+We do not automatically create Targets out of each address in the `To` or `CC` field in the event there are addresses there you do not care about or you do not use the Target feature and don't wish to have content auto-generated.
+
+When exporting Emails, especially in STIX format, we do **not** include the `To` or `CC` field as most organizations do not wish to divulge who was targeted in their organization when sharing Intelligence.
