@@ -65,3 +65,5 @@ export VAGRANT_HTTPS_PROXY="https://proxy.example.com:8080"
 ```
 
 By doing this, vagrant will propagate your proxy configuration into the newly created vagrant virtual machine, allowing apt and pip to properly fetch packages.
+
+For historical purposes, you can refer to the [original pull request](https://github.com/crits/crits/pull/118) that added support for vagrant and salt.
