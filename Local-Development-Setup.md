@@ -1,4 +1,6 @@
-To build a CRITs development environment, you can follow the [installation instructions](https://github.com/crits/crits/blob/master/README.md) and setup CRITs on the platform of your choosing. Alternatively, you can hopefully speed up this process by using our provided [Vagrant](https://www.vagrantup.com/) setup.
+To build a CRITs development environment, you can follow the [installation instructions](https://github.com/crits/crits/blob/master/README.md) and setup CRITs on the platform of your choosing. In hopes of making it even easier to get started developing for CRITs, we have added support to run a local virtual machine, managed by [vagrant](http://www.vagrantup.com/) and provisioned by [salt](http://www.saltstack.com/).
+
+While salt can be used to configure and maintain production systems, as well as handle deploying updates, our current vagrant and salt setup focuses only on building a local development environment. It does not automate away all of the installation pains, but instead focuses purely on CRITs dependencies at this point in time. Essentially, once vagrant is done building the system, a developer should be able to start at the "[install the codebase locally](https://github.com/crits/crits#installing-the-codebase-1)" step.
 
 ## Getting started
 
@@ -11,7 +13,14 @@ code repository locally.
 git@github.com:crits/crits.git
 ```
 
-Change directories into your newly cloned copy of the repository. Starting the Vagrant machine is as simple as running:
+Change directories into your newly cloned copy of the repository and initialize git submodules:
+
+```
+git submodule init
+git submodule update
+```
+
+Starting the Vagrant machine is as simple as running:
 
 ```
 vagrant up
