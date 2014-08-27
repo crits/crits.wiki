@@ -12,7 +12,7 @@ Visit the [website](https://crits.github.io) for general information as well as 
 * [[MongoDB Clustering Strategy]]
 * [[Branching Scheme]]
 
-## Top-level Objects
+## Top-level Objects (TLOs)
 * [[Actors]]
 * [[Campaigns]]
 * [[Certificates]]
