@@ -33,3 +33,15 @@ master -------------------------------------------------------------------------
                                            \                        \               \
                                              tag v3.0.0               tag v3.1.0      tag v3.1.1
 ```
+
+##Versioning
+
+* **Master**
+    * Master (and any branches forked off of master) will always have a version which is a full version number ahead of the current available release.
+        * Example: 4-master
+* **Stable**
+    * Stable branches (and any branches forked off stable branches) will have a version which is the full version number of the current available release.
+        * Example: 3-stable
+* **Release**
+    * Release branches (and any branches forked off release branches) will have a version which is the full X.x.x version of the release.
+        * Example: 3.0.0
