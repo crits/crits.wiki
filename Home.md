@@ -4,8 +4,8 @@ Visit the [website](https://crits.github.io) for general information as well as 
 
 ## Basic Information
 * [Installation](https://github.com/crits/crits/blob/master/README.md) (be sure to use the README that corresponds with the version of the code you are running)
-    * [[Common Questions]]    
-    * [[CRITs Vagrant Guide]]
+    * [[Common Questions]]
+    * [[Local Development Setup]]
 * [[Welcome to the CRITs UI]]
 * [[Administration]]
 * [[LDAP Setup Guide]]
