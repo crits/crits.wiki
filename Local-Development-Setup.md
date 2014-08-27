@@ -45,4 +45,4 @@ Total:     47
 
 You can then run `vagrant ssh` to SSH to the development VM and continue with the CRITs setup! Note that your local CRITs repo will be automatically synced to the guest machine at `/vagrant`.
 
-I like to run runserver via `python manage.py runserver 10.10.6.100:8888` and connect via my host's browser.
+You can run runserver via `python manage.py runserver 10.10.6.100:8888` and connect via your host's browser.
