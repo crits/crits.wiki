@@ -27,3 +27,16 @@ vagrant up
 ```
 
 This can take 10-15 minutes, since it requires downloading a Vagrant base box (the first time only), and then building and provisioning a new machine with dependencies using both apt-get and pip.
+
+You should see output along the lines of:
+
+```
+Summary
+-------------
+Succeeded: 46
+Failed:     1
+-------------
+Total:     47
+```
+
+...when salt finished provisioning the system. If you see one error, don't worry. It's UPX being strange. (Hey, salt (or should we blame UPX) is not perfect!)
