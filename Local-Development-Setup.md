@@ -20,6 +20,8 @@ git submodule init
 git submodule update
 ```
 
+The git submodule is to include the [mongodb salt formula](https://github.com/saltstack-formulas/mongodb-formula).
+
 Starting the Vagrant machine is as simple as running:
 
 ```
@@ -40,3 +42,7 @@ Total:     47
 ```
 
 ...when salt finished provisioning the system. If you see one error, don't worry. It's UPX being strange. (Hey, salt (or should we blame UPX) is not perfect!)
+
+You can then run `vagrant ssh` to SSH to the development VM and continue with the CRITs setup! Note that your local CRITs repo will be automatically synced to the guest machine at `/vagrant`.
+
+I like to run runserver via `python manage.py runserver 10.10.6.100:8888` and connect via my host's browser.
