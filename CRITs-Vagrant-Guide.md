@@ -46,3 +46,22 @@ Total:     47
 You can then run `vagrant ssh` to SSH to the development VM and continue with the CRITs setup! Note that your local CRITs repo will be automatically synced to the guest machine at `/vagrant`.
 
 You can run runserver via `python manage.py runserver 10.10.6.100:8888` and connect via your host's browser.
+
+## Vagrant and Web Proxies
+
+It looks like [vagrant-proxyconf](https://github.com/tmatilai/vagrant-proxyconf) enables vagrant machines to function behind conventional web proxies. It can [read from your host's environment variables](https://github.com/tmatilai/vagrant-proxyconf#environment-variables), which enables us to keep static configuration out of the code or Vagrantfile.
+
+To install vagrant-proxyconf, run:
+
+```
+vagrant plugin install vagrant-proxyconf
+```
+
+... from your host. You should be able to export your network's proxy configuration using environment variables; for example:
+
+```
+export VAGRANT_HTTP_PROXY="http://proxy.example.com:8080"
+export VAGRANT_HTTPS_PROXY="https://proxy.example.com:8080"
+```
+
+By doing this, vagrant will propagate your proxy configuration into the newly created vagrant virtual machine, allowing apt and pip to properly fetch packages.
