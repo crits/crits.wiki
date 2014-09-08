@@ -31,6 +31,7 @@ Visit the [website](https://crits.github.io) for general information as well as 
 * [[Bucket Lists]]
 * [[Campaign Attribution]]
 * [[Comments]]
+* [[Downloading]]
 * [[Email Targets]]
 * [[Objects]]
 * [[Relationships]]
