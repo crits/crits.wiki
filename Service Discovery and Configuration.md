@@ -1,5 +1,3 @@
-**This page is no longer up-to-date and will be updated with the latest changes to Services soon!**
-
 **To developers of CRITs services**: This page is for developers of the Service API. You are more than welcome to read this, but you're probably looking for the [Service API](https://github.com/crits/crits/wiki/Service-API) page itself.
 
 ***
