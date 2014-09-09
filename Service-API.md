@@ -1,3 +1,4 @@
+*NOTE: This is an updated version applicable only to CRITs 4.x and newer. If you would like a guide on how to convert older services please see [Converting Services](Converting Services)
 ## Developing a New Service
 
 A service is implemented as a Python class that derives from the class `crits.services.core.Service`. The class MUST define the following class-level variables:
