@@ -2,6 +2,8 @@ Welcome to the CRITs wiki!
 
 Visit the [website](https://crits.github.io) for general information as well as links to all of our mailing lists and our IRC channel.
 
+This wiki is designed to have up-to-date information based on code that finds its way into the **master** branch.
+
 ## Basic Information
 * [Installation](https://github.com/crits/crits/blob/master/README.md) (be sure to use the README that corresponds with the version of the code you are running)
     * [[Common Questions]]    
