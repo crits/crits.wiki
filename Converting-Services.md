@@ -1,0 +1,1 @@
+The API for services is changing in 4.x, and existing services will no longer work without some updates. This guide attempts to highlight some of the important changes. A basic rundown of the functions involved are provided in [Service API](Service API), and if there are any questions the source code is the source of truth.
