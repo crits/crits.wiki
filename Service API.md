@@ -50,9 +50,13 @@ A few caveats:
 * Results in the same group should all have the same keys defined in the `data` dictionary, in the same order. The key names from the first row in a table are used as column headers, and assumes that each row has the same data items in the same order. (In theory, Python does not enforce the order of keys in a dictionary, but in practice this hasn't been an issue so far). If you have the same `subtype` of result with different `data`, you should either ensure they get rendered in different tables (by putting a result with a different `subtype` between them), or by using different subtypes for those results.
 * If you have a 'md5' key in the `data` dictionary, a link will automatically be created to search for that MD5 elsewhere in CRITs.
 
-#### `_add_file`
+#### Adding files
+
+If your service wants to add new objects to CRITs you can use the appropriate handlers to do so.
 
 #### `_notify`
+
+Normally results are batched up and written at the completion of the `run` function. If your service is going to take a long time to run you can use the `_notify` function to write results which have already been added to the database.
 
 ### Optional Parts of Services
 
