@@ -1,13 +1,12 @@
-**This page is no longer up-to-date and will be updated with the latest changes to Services soon!**
-
 ## Developing a New Service
 
 A service is implemented as a Python class that derives from the class `crits.services.core.Service`. The class MUST define the following class-level variables:
-* a string variable `name` (which SHOULD be lower_case_and_underscores).
+* a string variable `name`.
 * a string variable `version` that can be parsed into a [`distutils.version.StrictVersion`](http://epydoc.sourceforge.net/stdlib/distutils.version.StrictVersion-class.html). See below for more details on service versions.
-* a string variable `type_`, which SHOULD be a value from `Service.TYPE_*`.
+* a list variable `supported_types` which should contain strings for each TLO the service supports.
+* a string variable `description` which contains a short description of the service.
 
-A service MUST also define a function with the following with the signature `_scan(self, data)`.
+A service MUST also define a function with the following with the signature `run(self, obj, config)`.
 
 Thus, the most basic service would be the following:
 
@@ -15,21 +14,22 @@ Thus, the most basic service would be the following:
     class DummyService(Service):
         name = "dummy"
         version = "1.0.0"
-        type_  = Service.TYPE_CUSTOM
+        supported_types  = ['Sample']
+        description = "Dummy service to do stuff."
 
-        def _scan(self, context):
+        def run(self, obj, config):
             pass
 
 
-### The `_scan` function
+### The `run` function
 
-The main work of a service should be performed in the `_scan` function. While this function *can* theoretically do anything, in practice it should be limited to calling other code defined within the service, along with the following functions of the base `Service` class (to be explained later):
+The main work of a service should be performed in the `run` function. While this function *can* theoretically do anything, in practice it should be limited to calling other code defined within the service, along with the following functions of the base `Service` class (to be explained later):
 * Logging functions: `_debug(msg)`, `_info(msg)`, `_warning(msg)`, `_error(msg)`, `_critical(msg)`
 * `_add_result()`
 * `_add_file()`
 * `_notify()`
 
-Notably, the `_scan` function should not interact directly with Django, MongoDB, or any other components of CRITs.
+Notably, the `run` function should not interact directly with Django, MongoDB, or any other components of CRITs.
 
 #### Logging
 
@@ -41,7 +41,7 @@ The logging functions do not currently interact with Python's `logging` module, 
 
 This is the most important function for services to call. Each call to `_add_result` will create a row in the Analysis "Results" section. 
 
-* `subtype` is a string categorizing what "type of thing" the result is. This is intentionally loosely defined. There are plans for specialized searches between the same "subtype" across different services, but this has not been implemented yet. Results with the same `subtype` are also grouped when the results are displayed, but see the caveats below.
+* `subtype` is a string categorizing what "type of thing" the result is. This is intentionally loosely defined. Results with the same `subtype` are also grouped when the results are displayed, but see the caveats below.
 * `result` is a string describing the result. It is automatically turned into a link and used to pivot to other samples with an identical `result`, so you should avoid making it completely unique (so there are never any matching samples), but also avoid making it completely general (so there are many unrelated matching samples). This can be a delicate balance to walk, but see other services for examples.
 * `data` is a dictionary containing additional information about the result. These are rendered as extra columns in the result tables. If one of the values in this dictionary is itself a dictionary, it will be rendered as a subtable (only one level deep), otherwise it will be rendered as a string.
 
@@ -60,22 +60,9 @@ A few caveats:
 
 #### `valid_for`
 
-A service class MAY define a class-level static function (using the `@staticmethod` decorator) `valid_for(context)` which accepts an `AnalysisContext` and returns either `True` or `False`. This MAY help determine whether a service should be run on a particular target. If a service doesn't define this function, it will be called for all `AnalyisContext`'s.
+A service class MAY define a class-level static function (using the `@staticmethod` decorator) `valid_for(obj)`. The object passed to this function will be a CRITs TLO. This function provides a way for services to decline running on a particular object. This is expressed by raising a ServiceConfigError exception. For example, consider the following `valid_for` which makes sure there is a backing binary for this object.
 
-### Service Versions
-From the [`distutils.version.StrictVersion` documentation](http://epydoc.sourceforge.net/stdlib/distutils.version.StrictVersion-class.html):
-
-    A version number consists of two or three dot-separated numeric components, 
-    with an optional "pre-release" tag on the end.  The pre-release tag consists 
-    of the letter 'a' or 'b' followed by a number.  If the numeric components of
-    two version numbers are equal, then one with a pre-release tag will always 
-    be deemed earlier (lesser) than one without.
-
-CRITs services should adhere to the `<major>.<minor>.<revision>` numbering method, where:
-* different major versions have incompatible output (including removing features).
-* newer minor versions within the same major version may have additional features, but not remove previous features.
-* newer revisions within the same major and minor versions are bugfixes.
-
-The intention is that any results **within the same major version** can be replaced with results from a newer minor or bugfix version of the same service without explicit action by the user. Individual services (VirusTotal is one that comes to mind) may opt out of this via a method TBD. **Note:** Automated removal of old analysis results is not currently implemented.
-
-Versions of services which are less than 1.0.0 or which use pre-release tags (version ending in 'a' or 'b' plus a number) should NOT be used on CRITs instances in production, though they may be useful during development of a particular service. The pre-release tag can simply be dropped before deploying or disseminating the service into production instances, and development machines will update seamlessly.
+    @staticmethod
+    def valid_for(obj):
+        if obj.filedata.grid_id == None:
+            raise ServiceConfigError("Missing filedata.")
