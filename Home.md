@@ -46,6 +46,7 @@ This wiki is designed to have up-to-date information based on code that finds it
 * [[Service API]] (for developers of new or existing services)
 * [[Service Discovery and Configuration]] (for developers of the core Service API)
 * [[Extending the CRITs API with Services]]
+* [[Converting Services]]
 
 ## Developer Docs
 
