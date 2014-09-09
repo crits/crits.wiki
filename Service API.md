@@ -58,6 +58,67 @@ A few caveats:
 
 #### Configuration Options
 
+Services that require some configuration can do so via a dictionary that gets stored in the database for you. It is recommended to use forms for this so that you get basic validation for free. Let's take a look at an example service which requires some string to be defined in the configuration:
+
+    class myServiceConfigForm(forms.Form):
+        error_css_class = 'error'
+        required_css_class = 'required'
+        my_option = forms.CharField(required=False,
+                                    label="My option",
+                                    widget=forms.TextInput(),
+                                    help_text="Insert your string here.",
+                                    initial='')
+        def __init__(self, *args, **kwargs):
+            super(myServiceConfigForm, self).__init__(*args, **kwargs)
+
+When a service is first registered with the system the `get_config` function is called. If there is no service with that name in the database the function is passed an empty dictionary. If there is a service with that name in the database the configuration is passed in as a dictionary. By defining this function your service has an opportunity to provide a default configuration, or alter the existing one in the database. Here is an example:
+
+    @staticmethod
+    def get_config(existing_config):
+        config = {}
+        fields = forms.myServiceConfigForm().fields
+        for name, field in fields.iteritems():
+            config[name] = field.initial
+
+        # If there is a config in the database, use values from that.
+        if existing_config:
+            for key, value in existing_config.iteritems():
+                config[key] = value
+        return config
+
+Once your service configuration is obtained it must be validated. This is done with the `parse_config` function. If the configuration is invalid you can raise a ServiceConfigError exception.
+
+    @staticmethod
+    def parse_config(config):
+        my_option = config.get('my_option', '')
+        # Must not be an empty string.
+        if not my_option:
+            raise ServiceConfigError("my_option required.")
+
+If an administrator needs to view the service details you can use the `get_config_details` function to alter the presentation of your configuration. For example, if you store things in your configuration inside a list it may be nice to convert them to a new-line separated string for presentation purposes, or to use the field label as a better name. Here is an example:
+
+    @staticmethod
+    def get_config_details(config):
+        display_config = {}
+
+        # Rename keys so they render nice.
+        fields = forms.myServiceConfigForm().fields
+        for name, field in fields.iteritems():
+            display_config[field.label] = config[name]
+
+        return display_config
+
+When an administrator goes to edit your service configuration the `generate_config_form` function is called for your service. This function must return the form class (not instantiated) and a string containing the HTML to display. It is recommended that you use `render_to_string` with the `services_config_form.html` template unless you have a custom template you want to use. Here is an example:
+
+    @classmethod                 
+    def generate_config_form(self, config):
+        html = render_to_string('services_config_form.html',
+                                {'name': self.name,
+                                 'form': forms.myServiceConfigForm(initial=config),
+                                 'config_error': None})
+        form = forms.myServiceConfigForm
+        return form, html
+
 #### `valid_for`
 
 A service class MAY define a class-level static function (using the `@staticmethod` decorator) `valid_for(obj)`. The object passed to this function will be a CRITs TLO. This function provides a way for services to decline running on a particular object. This is expressed by raising a ServiceConfigError exception. For example, consider the following `valid_for` which makes sure there is a backing binary for this object.
