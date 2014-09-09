@@ -119,6 +119,40 @@ When an administrator goes to edit your service configuration the `generate_conf
         form = forms.myServiceConfigForm
         return form, html
 
+#### Runtime Options
+
+Services can define run-time only options, in a similar manner to how they can define configuration options. If your service requires no run-time options you can ignore this part. When your service is executed the `generate_runtime_form` function is called. Similar to configuration options, we recommend you use `render_to_string` with the `services_run_form.html` template, but if you have a custom template you can use that too.
+
+    @classmethod
+    def generate_runtime_form(self, analyst, config, crits_type, identifier):
+        return render_to_string('services_run_form.html',
+                                {'name': self.name,
+                                 'form': forms.myServiceRunForm(),
+                                 'crits_type': crits_type,
+                                 'identifier': identifier})
+
+When the form is submitted the `bind_runtime_form` function is called with the submitted data. This gives your service a chance to manipulate the data as necessary. For example, here is an example where the `start` and `end` values are submitted as a list with a single item in them, but we need to convert it to a string.
+
+    @staticmethod
+    def bind_runtime_form(analyst, config):
+        # The values are submitted as a list for some reason.
+        data = {'start': config['start'][0], 'end': config['end'][0]}
+        return forms.myServiceRunForm(data)
+
+If your service needs to validate the submitted data further (ie: a path on disk exists, etc) then you can use the `validate_runtime` function. If validation fails you must raise a ServiceConfigError exception. The function takes in two dictionaries. The first dictionary is the submitted run-time config while the second one is the configuration stored in the database. This allows your service a chance to validate runtime options based upon configuration ones. For example, if your service has config option `foo` and if it is True then the run-time options must have option `bar` it would look like this:
+
+    @staticmethod
+    def validate_runtime(config, db_config):
+        # To run, if foo then bar must be set.
+        if db_config['foo'] and 'bar' not in config:
+            raise ServiceConfigError("Need bar key to run.")
+
+Sometimes run-time options can be sensitive and should not be saved in the database. You can use the `save_runtime_config` function to remove sensitive run-time options. This function takes one dictionary as an argument, which is the combined configuration and run-time options. It is a copy of the dictionary submitted to your service for execution so removing things from it will not alter the config parameter submitted to the `run` function. For example, if your service requires an API key you would not want to store that. Note that because dictionaries are mutable objects we do not need to return anything.
+
+    @staticmethod
+    def save_runtime_config(config):
+        del config['api_key']
+
 #### `valid_for`
 
 A service class MAY define a class-level static function (using the `@staticmethod` decorator) `valid_for(obj)`. The object passed to this function will be a CRITs TLO. This function provides a way for services to decline running on a particular object. This is expressed by raising a ServiceConfigError exception. For example, consider the following `valid_for` which makes sure there is a backing binary for this object.
