@@ -35,12 +35,15 @@ This wiki is designed to have up-to-date information based on code that finds it
 * [[Comments]]
 * [[Downloading]]
 * [[Email Targets]]
+* [[Favorites]]
+* [[Notifications]]
 * [[Objects]]
 * [[Relationships]]
 * [[Releasability]]
 * [[Screenshots]]
 * [[Sectors]]
 * [[Sources]]
+* [[Subscriptions]]
 
 ## CRITs Services
 * [[Service API]] (for developers of new or existing services)
