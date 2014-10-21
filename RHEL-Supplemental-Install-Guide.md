@@ -48,6 +48,7 @@ Be sure to use "make altinstall" instead of "make install" to avoid replacing th
 ```
 wget https://www.python.org/ftp/python/2.7.8/Python-2.7.8.tgz
 tar -zxf Python-2.7.8.tgz
+cd Python-2.7.8
 ./configure --enable-shared LDFLAGS="-Wl,-rpath=/usr/local/lib"
 make
 make altinstall
