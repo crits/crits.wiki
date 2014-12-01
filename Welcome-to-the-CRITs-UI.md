@@ -26,6 +26,8 @@ You've logged in! The screen you are now looking at is called **The Dashboard**.
 * The **Top Campaigns** section shows some of the more popular campaigns you've added to CRITs as well as how many of the top-level objects have been attributed to those campaigns.
 * The **Recent** sections show some of the new top-level objects added to CRITs that may be of interest to you.
 
+**For more on dashboards go [here](https://github.com/crits/crits/wiki/Dashboards).**  
+
 From an interface perspective, you'll notice a bar at the top and bottom of the page. Let's go over the top bar first.
 
 The top bar gives you access to many of the common things you'll need on almost every page.
@@ -60,7 +62,9 @@ The bottom bar is more informational. It shows you:
 The Navigation Menu has many options. Any time you see a blue **+** it is a quick-link to allow you to add a new top-level object of that type to the system. Clicking on it will bring up a modal form for you to fill out and add that new data. Any time you see a **>** it means there are sub-menu items that can be displayed by clicking on the **>** icon.
 
 * The "Search Menu Options" at the top allows you to type in a value and it will return to you any Navigation item that may match or contain a sub-menu item that matches what you entered.
-* **Dashboard** is a link to the Dashboard page.
+* **Dashboard** is a link to your default Dashboard page.
+    * **My Dashboards** is a listing of all dashboards you have access to.
+    * **Configurations** brings you to your dashboard configurations page ([more info](https://github.com/crits/crits/wiki/Dashboards)).
 * **My CRITs** is a link to your Profile page.
 * **Bucket Lists** is a link to the Bucket Listing page (more info on this later).
 * **Campaigns** brings you to the Campaign listing page.
