@@ -33,3 +33,12 @@ When clicking the settings button on a dashboard you will be give 3 or 4 options
 **Make Public** - This will make the dashboard visible to all users and give them the ability to copy and alter their own versions of it. **Note:** This option is only available to users with administrative privileges.  
 **Change Name** - Changes the name of the dashboard.  
 **Delete** - Deletes the dashboard and all searches that are affiliated with it. **Note:** this does not delete any modified versions of the dashboard if it is public.
+### Editting Searches
+![Edit](https://raw.githubusercontent.com/dmbuchta/crits.github.io/new_dashboard_images/static/images/wiki_images/new_dashboard/config_cog.PNG) **Edit**  
+Redirects you to a more in depth edit page where you change the columns shown, sort, max rows, etc.  
+![Shown on Dashboard](https://raw.githubusercontent.com/dmbuchta/crits.github.io/new_dashboard_images/static/images/wiki_images/new_dashboard/config_visible.PNG) **Visible**  
+This icon means that the search is currently showing on the dashboard. By default, this is true for all saved searches.  
+![Hidden](https://raw.githubusercontent.com/dmbuchta/crits.github.io/new_dashboard_images/static/images/wiki_images/new_dashboard/config_hidden.PNG) **Hidden**  
+This icons means that the search is currently not shown on the dashboard. This allows you to hide it from view without deleting it.  
+![Delete Search](https://raw.githubusercontent.com/dmbuchta/crits.github.io/new_dashboard_images/static/images/wiki_images/new_dashboard/config_trash.PNG) **Delete Search**  
+Will delete your search from the dashboard.
