@@ -62,7 +62,7 @@ The bottom bar is more informational. It shows you:
 The Navigation Menu has many options. Any time you see a blue **+** it is a quick-link to allow you to add a new top-level object of that type to the system. Clicking on it will bring up a modal form for you to fill out and add that new data. Any time you see a **>** it means there are sub-menu items that can be displayed by clicking on the **>** icon.
 
 * The "Search Menu Options" at the top allows you to type in a value and it will return to you any Navigation item that may match or contain a sub-menu item that matches what you entered.
-* **Dashboard** is a link to your default Dashboard page.
+* **Dashboards** is a link to your default Dashboard page.
     * **My Dashboards** is a listing of all dashboards you have access to.
     * **Configurations** brings you to your dashboard configurations page ([more info](https://github.com/crits/crits/wiki/Dashboards)).
 * **My CRITs** is a link to your Profile page.
