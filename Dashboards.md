@@ -25,6 +25,8 @@ Will reset all positions and widths back to their default values.
 
 ![Configurations](https://raw.githubusercontent.com/crits/crits.github.io/master/static/images/wiki_images/new_dashboard/button_5.png) **Configurations**  
 Will take you to the configuration page for all of your dashboards.
+
+**Note:** You can change the width of your tables at any time by hovering over the right side and dragging it to the desired length. 
 ***
 
 # The Configurations Page
