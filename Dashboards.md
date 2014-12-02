@@ -1,10 +1,11 @@
+The dashboard has been updated to be completely customizable to your liking. When you are on a dashboard page there are only two things you need to be aware of. The **dropdown** in the top left which shows the current dashboard you are on along with the **button bar** in the top right that allows you to edit it.
 ![](https://raw.githubusercontent.com/dmbuchta/crits.github.io/new_dashboard_images/static/images/wiki_images/new_dashboard/Button_Bar.PNG)  
 ***
-The dashboard has been updated to be completely customizable to your liking. When you are on a dashboard page there are only two things you need to be aware of. The **dropdown** in the top left which shows the current dashboard you are on along with the **button bar** in the top right that allows you to edit it.
+
 
 ###The Dropdown  
 ![](https://raw.githubusercontent.com/dmbuchta/crits.github.io/new_dashboard_images/static/images/wiki_images/new_dashboard/dashboards.PNG)  
-The dropdown shows what dashboard you are currently on and the other dashboards you can switch to. If a dashboard has the word **(Public)** next to it, that means an administrator has created it and made it visible for all to see. You cannot truly edit a public dashboard unless you are the creator of it. When you edit and save a public dashboard that's not yours, you create a copy of it and the public version is removed from your list of dashboards. When this happens, your copy of the dashboard will be annotated by the word **(Modified)**. If at any time you wish to revert back to the public version, delete your modified copy on the configurations page. Also if the original creator makes changes to the public version, you will be notified and given the opportunity to revert to it then as well. If a dashboard is neither marked (Public) or (Modified) then it is your own private dashboard.
+The dropdown shows what dashboard you are currently on and the other dashboards you can switch to. If a dashboard has the word **(Public)** next to it, that means an administrator has created it and made it visible for all to see. When you edit and save a public dashboard that's not yours, you create a copy of it and the public version is removed from your list of dashboards. When this happens, your copy of the dashboard will be annotated by the word **(Modified)**. If at any time you wish to revert back to the public version, delete your modified copy on the configurations page. Also if the original creator makes changes to the public version, you will be notified and given the opportunity to revert to it then as well. If a dashboard is neither marked (Public) or (Modified) then it is your own private dashboard.
 
 ### The Button Bar
 
