@@ -39,7 +39,7 @@ The configurations page is an organized view of all your dashboards and their se
 ***
 
 ### Dashboard Settings  
-When clicking the settings button on a dashboard you will be give 3 or 4 options depending on your user privileges.  
+When clicking the settings button on a dashboard you will be given 3 or 4 options depending on your user privileges.  
 
 ![Dashboard Settings Expanded](https://raw.githubusercontent.com/dmbuchta/crits.github.io/new_dashboard_images/static/images/wiki_images/new_dashboard/Configurations_dropdown.PNG)  
 
@@ -49,12 +49,12 @@ When clicking the settings button on a dashboard you will be give 3 or 4 options
 
 **Change Name** - Changes the name of the dashboard.  
 
-**Delete** - Deletes the dashboard and all searches that are affiliated with it. **Note:** this does not delete any modified versions of the dashboard if it is public.
+**Delete** - Deletes the dashboard and all searches that are affiliated with it. **Note:** If this dashboard was ever public, deleting it will not delete any user-modified copies of it.  
 
 ### Editting Searches
 
 ![Edit](https://raw.githubusercontent.com/dmbuchta/crits.github.io/new_dashboard_images/static/images/wiki_images/new_dashboard/config_cog.PNG) **Edit**  
-Redirects you to a more in depth edit page where you change the columns shown, sort, max rows, etc.  
+Redirects you to a more in depth edit page where you can change the columns shown, sort, max rows, etc.  
 
 ![Shown on Dashboard](https://raw.githubusercontent.com/dmbuchta/crits.github.io/new_dashboard_images/static/images/wiki_images/new_dashboard/config_visible.PNG) **Visible**  
 This icon means that the search is currently showing on the dashboard. By default, this is true for all saved searches.  
@@ -65,4 +65,4 @@ This icons means that the search is currently not shown on the dashboard. This a
 ![Delete Search](https://raw.githubusercontent.com/dmbuchta/crits.github.io/new_dashboard_images/static/images/wiki_images/new_dashboard/config_trash.PNG) **Delete Search**  
 Will delete your search from the dashboard.  
 
-**Note:** You can also switch the dashboard a search is saved to at any time by dragging and dropping it on the dashboard of your choosing.
+**Note:** You can switch the dashboard a search is saved to at any time by dragging and dropping it on the dashboard of your choosing.
