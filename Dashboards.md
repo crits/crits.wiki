@@ -1,4 +1,6 @@
-The dashboard has been updated to be completely customizable to your liking. When you are on a dashboard page there are only two things you need to be aware of. The **dropdown** in the top left which shows the current dashboard you are on along with the **button bar** in the top right that allows you to edit it.
+The dashboard has been updated to be completely customizable to your liking. When you are on a dashboard page there are only two things you need to be aware of. The **dropdown** in the top left which shows the current 
+dashboard you are on along with the **button bar** in the top right that allows you to edit it.  
+  
 ![](https://raw.githubusercontent.com/dmbuchta/crits.github.io/new_dashboard_images/static/images/wiki_images/new_dashboard/Button_Bar.PNG)  
 ***
 
