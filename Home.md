@@ -66,5 +66,8 @@ Services that you develop can come with a `scripts` directory to give command-li
 * [[runscript]] - How to run your scripts.
 * [[Script Development]]
 
+## Data Sharing
+
+* [[TAXII]]
 ## Structured Data Exchange Formats
 * [[Structured Data Exchange Format Implementations]]
