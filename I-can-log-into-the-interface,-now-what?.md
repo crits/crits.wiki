@@ -130,7 +130,9 @@ There are a lot of options to go over in the Control Panel. We've broken them do
     * Directories where CRITs should look for services to include when the web server starts. For example, if you do:
 
 > mkdir /data
+
 > cd /data
+
 > git clone https://www.github.com/crits/crits_services
 
 You would add `/data/crits_services` to the Service Directories.
@@ -143,3 +145,22 @@ You would add `/data/crits_services` to the Service Directories.
     * The directory to find the crits.log file to write to.
   * Log level
     * The max level to log.
+
+### ITEMS ###
+
+This section allows you to view/add/disable (where available) different items in CRITs. These items usually correspond with some selectbox/dropdown menu when adding/editing content in the system. Some of them are based on a list from an external defined vocabulary (like CybOX or STIX) and thus items are not allowed to be added/removed from them. You can, however, activate/disable items to show/hide them in the dropdown lists.
+
+### USERS ###
+
+This section allows you to add/edit users, as well as mark them active/inactive. Marking a user inactive prevents them from authenticating successfully.
+
+### SERVICES ###
+
+This section allows you to see what Services have been added to your system. It shows the state they are in letting you know whether they require further configuration to work properly or not.
+
+* Enabled: The services is enabled for analysts to manually execute.
+* Run on triage: The service will be executed by CRITs automatically when appropriate content (supported type) is added to the system.
+
+### AUDIT LOG ###
+
+A graphical way to browse the Audit Log. When users make changes to the system, it adds an entry in the `audit_log` collection in the database. This page allows you to browse those entries without having to query the database manually.
