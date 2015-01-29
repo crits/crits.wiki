@@ -9,6 +9,7 @@ This wiki is designed to have up-to-date information based on code that finds it
     * [[RHEL Supplemental Install Guide]]
     * [[Common Questions]]    
     * [[CRITs Vagrant Guide]]
+* [[I can log into the interface, now what?]]
 * [[Welcome to the CRITs UI]]
 * [[Administration]]
 * [[LDAP Setup Guide]]
