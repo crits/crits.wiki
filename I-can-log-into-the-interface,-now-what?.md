@@ -164,3 +164,7 @@ This section allows you to see what Services have been added to your system. It 
 ### AUDIT LOG ###
 
 A graphical way to browse the Audit Log. When users make changes to the system, it adds an entry in the `audit_log` collection in the database. This page allows you to browse those entries without having to query the database manually.
+
+## Read more documentation ##
+
+There is a ton of documentation to read through to get a solid understanding of what CRITs is and what it can do. Make sure to read the rest of the Wiki documentation. It has a lot of valuable nuggets to help you in your journey. And if you have a question that isn't answered on the wiki, submit an issue so we can add it!
