@@ -23,20 +23,6 @@ During heavy volumes of data input or usage, the system can create a lot of netw
 
 Ensure these values are set on reboot by adding the above commands to /etc/rc.local or whatever comparable config in your Linux distro.
 
-## (Optional) Adding Services to CRITs:
-
-If you would like to extend the functionality of CRITs by adding services, you will have to follow these steps:
-
-### Acquire services:
-
-You can find some readily available community-developed services [here](https://github.com/crits/crits_services).
-
-Put the services anywhere you would like on your server (you can even have multiple directories). With the repository above you could use something like **/data/crits_services** as your directory.
-
-You can configure CRITs with the location(s) of the directory or directories later on using the **setconfig** management command (explained below) or in the CRITs Control Panel UI (explained below).
-
-**NOTE**: Each service has its own dependencies which can extend beyond those required by the core project. Please browse the README and DEPENDENCIES files for each service you are interested in using and make sure the dependencies are installed.
-
 ## Setting up MongoDB for CRITs
 
 CRITs uses MongoDB to store authentication, session, metadata and binary information. MongoDB is a non-relational database. If you would like to read more about MongoDB and how to administer it, here are some links:
