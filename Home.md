@@ -7,6 +7,7 @@ This wiki is designed to have up-to-date information based on code that finds it
 ## Basic Information
 * [Installation](https://github.com/crits/crits/blob/master/README.md) (be sure to use the README that corresponds with the version of the code you are running)
     * [[Production-grade CRITs install]]
+    * [[Adding services to CRITs]]
     * [[RHEL Supplemental Install Guide]]
     * [[Common Questions]]    
     * [[CRITs Vagrant Guide]]
