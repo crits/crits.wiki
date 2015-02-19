@@ -88,7 +88,13 @@ This should bring up the mongo shell on localhost
 
 ## Setting up CRITs using Apache
 
-Apache is generally the preferred web server for production instances of CRITs.
+Apache is generally the preferred web server for production instances of CRITs. You'll need to install Apache, mod_wsgi, and mod_ssl if you haven't already.
+
+    Ubuntu:
+    sudo apt-get install -y --fix-missing apache2 libapache2-mod-wsgi
+
+    Redhat:
+    sudo yum install httpd mod_wsgi mod_ssl
 
 ### Installing the codebase:
 
