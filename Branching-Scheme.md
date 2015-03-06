@@ -1,7 +1,7 @@
 We use a branching scheme which allows people to choose between bleeding-edge, stable, and release versions of the code. If you are tracking branches we expect a few things:
 
 1. You are diligent about reading UPDATING, DEPENDENCIES and the README to look for developer messages on major things that have changed.
-2. You have the ability to reconcile new dependencies without requiring updates to the crits_dependencies repository.
+2. You have the ability to reconcile new dependencies on your own.
 3. You have a general understanding of git and are comfortable reading commit messages.
 4. You are running this code in an environment where bugs don't matter and your data can get messed up without issue (or is at least backed up so it can be restored).
 
