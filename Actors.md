@@ -17,7 +17,7 @@ In most cases you will have metadata associated with several Actors **contained 
 * Intended Effects
     * The intended effects that Actor has when attacking organizations.
 * Motivations
-    * The motivations the Actor has being the attacks.
+    * The motivations the Actor has behind the attacks.
 * Sophistication
     * The level of sophistication an Actor has shown.
 * Threat Types
