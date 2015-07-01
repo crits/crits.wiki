@@ -182,14 +182,17 @@ cp new.cert.key /etc/pki/tls/private/crits.plain.key
 
 Configure SELinux
 ```
-chown -R mongodb:mongodb /data/db /data/logs
 yum -y install policycoreutils-python
-semanage fcontext -a -t mongod_var_lib_t /data/db
-semanage fcontext -a -t mongod_var_lib_t '/data/db/.*'
-semanage fcontext -a -t mongod_log_t /data/logs
-semanage fcontext -a -t mongod_log_t '/data/logs/.*'
-restorecon -Rv /data/db
-restorecon -Rv /data/logs
+chown -R mongodb:mongodb /data/db /data/logs
+semanage fcontext -a -t mongod_var_lib_t '/data/db(/.*)?'
+semanage fcontext -a -t mongod_log_t '/data/logs(/.*)?'
+chown apache:apache /data/crits/logs/crits.log
+semanage fcontext -a -t httpd_sys_content_t /data/crits
+semanage fcontext -a -t httpd_sys_content_t '/data/crits/extras/www(/.*)?'
+semanage fcontext -a -t httpd_sys_script_exec_t /data/crits/django.wsgi
+semanage fcontext -a -t httpd_sys_script_exec_t '/data/crits/crits(/.*)?'
+semanage fcontext -a -t httpd_sys_rw_content_t '/data/crits/logs/crits.log'
+restorecon -Rv /data/db /data/logs /data/crits
 ```
 
 Start apache
