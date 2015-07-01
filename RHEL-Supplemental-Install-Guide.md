@@ -180,9 +180,20 @@ cp new.cert.cert /etc/pki/tls/certs/crits.crt
 cp new.cert.key /etc/pki/tls/private/crits.plain.key
 ```
 
-Disabling SELinux is bad, m'kay.
+Configure SELinux
 ```
-setenforce 0
+chown -R mongodb:mongodb /data/db /data/logs
+yum -y install policycoreutils-python
+semanage fcontext -a -t mongod_var_lib_t /data/db
+semanage fcontext -a -t mongod_var_lib_t '/data/db/.*'
+semanage fcontext -a -t mongod_log_t /data/logs
+semanage fcontext -a -t mongod_log_t '/data/logs/.*'
+restorecon -Rv /data/db
+restorecon -Rv /data/logs
+```
+
+Start apache
+```
 service httpd start
 ```
 
