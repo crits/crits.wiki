@@ -343,8 +343,8 @@ Add the following entries, making adjustments for the folder path and the freque
 
 ```bash
 
-    0 * * * *       cd /data/crits/ && /usr/bin/python manage.py mapreduces
-    0 * * * *       cd /data/crits/ && /usr/bin/python manage.py generate_notifications
+    0 * * * *       cd /data/crits/ && /usr/bin/python manage.py mapreduces >/dev/null 2>&1
+    0 * * * *       cd /data/crits/ && /usr/bin/python manage.py generate_notifications >/dev/null 2>&1
 ```
 
 ### (Optional) Customizing Django environment with local overrides
