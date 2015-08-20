@@ -39,7 +39,7 @@ To get started developing with CRITs using the Vagrant VM:
   $ fab vagrant runserver
   ```
 
-1. In a browser on your host machine, navigate to http://localhost:8080/. Vagrant has automatically set up a forwarded port from 8080 on your host machine to 8080 on the CRITs Vagrant VM, which has CRITs listening on port 8080. You should be able to log in with the username and password from the previous step. 
+1. In a browser on your host machine, navigate to [http://localhost:8080/](http://localhost:8080/). Vagrant has automatically set up a forwarded port from 8080 on your host machine to 8080 on the CRITs Vagrant VM, which has CRITs listening on that port. You should be able to log in with the username and password you created earlier. 
 
 1. Back in the terminal, you can use Ctrl-C to exit the Django runserver. You can re-run the `fab vagrant runserver` command at any point to start CRITs again.
 
