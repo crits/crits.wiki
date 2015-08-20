@@ -72,6 +72,3 @@ Services that you develop can come with a `scripts` directory to give command-li
 ## Data Sharing
 
 * [[TAXII]]
-
-## Structured Data Exchange Formats
-* [[Structured Data Exchange Format Implementations]]
