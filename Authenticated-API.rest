@@ -628,6 +628,7 @@ field, "log_level" will be set to "info" if it is not provided.
 
 Standards API
 -------------------------------------------
+*Note: taxii_service from crits_services repo required*
 
 POST:
 
