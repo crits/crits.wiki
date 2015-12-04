@@ -7,6 +7,6 @@
 * **When I try to run `python manage.py create_default_collections` I get an error `Unknown command: 'create_default_collections'`. What's the issue?**
     * This is usually do to Django not being able to find a SECRET_KEY. Make sure to go over the README again and look at the section for configuring your `database.py` file. You need to set a SECRET_KEY in there.
 * **When I upload a .zip, I consistently get the following error message `No such file or directory`. What's the issue?**
-    * This is most likely due to a configuration issue. In your Control Panel you'll need to make sure you've pointed to the proper location for `7za`. This will be similar for things like `unrar`.
+    * This is most likely due to a configuration issue. In your Control Panel you'll need to make sure you've pointed to the proper location for `7z`. This will be similar for things like `unrar`.
 * **The Apache configuration files are not working for me. Is there something I should do?**
     * The Apache configuration files that are provided are mostly for reference unless it's a brand-new Apache install. Even then you should make proper adjustments based on the version of Apache installed and other things you've modified on your server. You can also refer to the Django website for information on how to setup a Django app with Apache.
