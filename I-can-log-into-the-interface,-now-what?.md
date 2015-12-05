@@ -60,8 +60,8 @@ There are a lot of options to go over in the Control Panel. We've broken them do
   * Timezone
     * Timezone you are in.
   * Zip7 path
-    * Path to the `7za` binary for zipping/unzipping content.
-  * Enable toast notifications
+    * Path to the `7z` binary for zipping/unzipping content.
+  * Enable Toast Notifications
     * Will allow users to see popup notifications in the UI for subscribed content if they wish to turn it on in their Profile.
 * CRITs
   * Company Name
