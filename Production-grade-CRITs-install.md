@@ -236,7 +236,7 @@ For installs on a new Apache instance you can follow the steps below. For existi
     sudo ln -s /etc/apache2/sites-available/default-ssl /etc/apache2/sites-enabled/default-ssl
 ```
 
-* Use [Lets Encrypt](https://letsencrypt.org/) to enable SSL
+* Use [Lets Encrypt](https://letsencrypt.org/) Certificate Authority.
 
 ```bash
    git clone https://github.com/letsencrypt/letsencrypt
