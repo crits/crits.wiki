@@ -236,6 +236,19 @@ For installs on a new Apache instance you can follow the steps below. For existi
     sudo ln -s /etc/apache2/sites-available/default-ssl /etc/apache2/sites-enabled/default-ssl
 ```
 
+* Use [Lets Encrypt](https://letsencrypt.org/) to enable SSL
+
+```bash
+   git clone https://github.com/letsencrypt/letsencrypt
+   cd letsencrypt
+   ./letsencrypt-auto --apache -d [hostname]
+   ./letsencrypt-auto --apache -d ctic.io
+  cd /etc/letsencrypt/live/[hostname]/
+  sudo openssl rsa -in privkey.pem -out new.cert.key
+  openssl x509 -outform der -in cert.pem -out cert.crt
+  sudo cp cert.crt /etc/ssl/certs/crits.crt
+  sudo cp new.cert.key /etc/ssl/private/crits.plain.key
+  ```
 * Generate self-signed cert (can and **should** be replaced by an official cert from a trusted source):
 
 ```bash
