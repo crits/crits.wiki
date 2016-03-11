@@ -247,6 +247,15 @@ For installs on a new Apache instance you can follow the steps below. For existi
    sudo openssl x509 -outform der -in cert.pem -out cert.crt
    sudo cp cert.crt /etc/ssl/certs/crits.crt
    sudo cp new.cert.key /etc/ssl/private/crits.plain.key
+
+# This step is required prior to starting the apache2 service. Failing to do so will cause two active SSL configurations attempting to fight for control and will cause the server to be unresponsive to web requests. 
+
+   cd /etc/apache2/sites-enabled/
+   sudo mv default-le-ssl.conf default-le-ssl.bu
+   sudo cp default-ssl default-le-ssl.conf
+   cd /etc/apache2/sites-available/
+   sudo mv default-le-ssl.conf default-le-ssl.bu
+   cp default-ssl default-le-ssl.conf
   ```
 * Generate self-signed cert (can and **should** be replaced by an official cert from a trusted source):
 
