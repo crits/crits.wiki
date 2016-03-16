@@ -780,23 +780,25 @@ Here is a list of currently exposed handlers:
 Common PATCH actions for all TLOs
 ---------------------------------
 
-:action_add:
-:action_update:
-:action_remove:
-:add_object:
-:add_releasability:
-:description_update:
-:forge_relationship:
-:run_service:
-:source_add_update:
-:source_remove:
-:status_update:
-:ticket_add:
-:ticket_update:
-:ticket_remove:
+:action_add: https://github.com/crits/crits/blob/master/crits/core/handlers.py
+:action_update: https://github.com/crits/crits/blob/master/crits/core/handlers.py
+:action_remove: https://github.com/crits/crits/blob/master/crits/core/handlers.py
+:add_object: https://github.com/crits/crits/blob/master/crits/objects/handlers.py
+:add_releasability: https://github.com/crits/crits/blob/master/crits/core/handlers.py
+:description_update: https://github.com/crits/crits/blob/master/crits/core/handlers.py
+:forge_relationship: https://github.com/crits/crits/blob/master/crits/relationships/handlers.py
+:run_service: https://github.com/crits/crits/blob/master/crits/services/handlers.py
+:source_add_update: https://github.com/crits/crits/blob/master/crits/core/handlers.py
+:source_remove: https://github.com/crits/crits/blob/master/crits/core/handlers.py
+:status_update: https://github.com/crits/crits/blob/master/crits/core/handlers.py
+:ticket_add: https://github.com/crits/crits/blob/master/crits/core/handlers.py
+:ticket_update: https://github.com/crits/crits/blob/master/crits/core/handlers.py
+:ticket_remove: https://github.com/crits/crits/blob/master/crits/core/handlers.py
 
 Actor PATCH actions
 -------------------
+
+All of these are found in: https://github.com/crits/crits/blob/master/crits/actors/handlers.py
 
 :update_actor_tags:
 :attribute_actor_identifier:
@@ -808,6 +810,8 @@ Actor PATCH actions
 Indicator PATCH actions
 -----------------------
 
+All of these are found in: https://github.com/crits/crits/blob/master/crits/indicators/handlers.py
+
 :activity_add:
 :activity_remove:
 :activity_update:
@@ -817,6 +821,9 @@ Indicator PATCH actions
 
 Signature PATCH actions
 -----------------------
+
+All of these are found in: https://github.com/crits/crits/blob/master/crits/signatures/handlers.py
+
 :update_dependency:
 :update_max_version:
 :update_min_version:
