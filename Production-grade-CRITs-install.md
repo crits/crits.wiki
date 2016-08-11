@@ -202,7 +202,7 @@ We have instructions for setting up Apache on Ubuntu and RHEL. Each provides ins
 
 #### Using Apache on Ubuntu:
 
-For installs on a new Apache instance you can follow the steps below. For existing Apache installations, use the files mentioned as a guideline.
+For installs on a new Apache instance you can follow the steps below. For existing Apache installations, use the files mentioned as a guideline. Depending on the version of Apache you may need to adjust some config values. See documentation about Django, mod_wsgi, and Apache on the Django website.
 
 **NOTE**: These instructions assume you are on a server that isn't using Apache to serve anything else. Some of the instructions are destructive and will remove configuration files so be careful!
 
